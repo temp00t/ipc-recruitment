@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interastral Peace Corporation (IPC) — Official Recruitment Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #060a14;
+      --bg-panel: #0d1526;
+      --bg-card: rgba(14, 22, 42, 0.82);
+      --border-ice: rgba(158, 197, 248, 0.2);
+      --border-gold: rgba(212, 180, 110, 0.45);
+      --ice: #9ec5f8;
+      --gold: #e6c373;
+      --coral: #ff7b7b;
+      --text-main: #eef4ff;
+      --text-sub: #9cb3d6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(158, 197, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(158, 197, 248, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 10, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-ice);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; }
+    .nav-brand svg { width: 34px; height: 34px; flex-shrink: 0; }
+    .nav-brand-en { font-size: 10px; letter-spacing: 1.8px; color: var(--ice); font-weight: 700; display: block; }
+    .nav-brand-kr { font-size: 15px; font-weight: 800; color: #fff; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .lang-switch {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ice);
+      border: 1px solid var(--border-ice);
+      padding: 5px 9px;
+      border-radius: 3px;
+    }
+    .lang-switch:hover { border-color: var(--gold); color: var(--gold); }
+    .ticker-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(212, 180, 110, 0.1);
+      border: 1px solid var(--border-gold);
+      padding: 5px 10px;
+      border-radius: 3px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #f3c65f 0%, #c9922c 100%);
+      color: #0b101b;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 9px 16px;
+      border-radius: 3px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, filter 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-outline {
+      background: rgba(14, 22, 42, 0.7);
+      color: var(--ice);
+      border: 1px solid var(--border-ice);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 9px 16px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-outline:hover { border-color: var(--ice); color: #fff; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-ice);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      z-index: 1;
+    }
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 10, 20, 0.92) 0%, rgba(6, 10, 20, 0.45) 36%, rgba(6, 10, 20, 0.25) 60%, rgba(6, 10, 20, 0.96) 100%);
+      z-index: 2;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 46px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--ice);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: rgba(158, 197, 248, 0.5);
+    }
+    .hero-title {
+      font-size: clamp(32px, 4.6vw, 52px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      background: linear-gradient(180deg, #ffffff 35%, #c5dcf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.85));
+    }
+    .hero-substrip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      background: rgba(8, 13, 25, 0.82);
+      border: 1px solid var(--border-ice);
+      padding: 8px 18px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #dbe8fa;
+      backdrop-filter: blur(8px);
+    }
+    .badge-urgent {
+      background: linear-gradient(135deg, #f3c65f, #d49b35);
+      color: #101520;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 2px;
+    }
+    .hero-kpis { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .kpi-tag {
+      background: rgba(10, 16, 30, 0.78);
+      border: 1px solid var(--border-gold);
+      color: #f4e5c3;
+      padding: 5px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 3px;
+    }
+    .hero-actions { display: flex; gap: 12px; margin-top: 6px; flex-wrap: wrap; justify-content: center; }
+
+    .hero-roster {
+      position: relative;
+      z-index: 3;
+      max-width: 1280px;
+      width: 100%;
+      margin: 220px auto 0;
+      padding: 0 24px 32px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .exec-card {
+      background: linear-gradient(180deg, rgba(14, 21, 38, 0.78), rgba(7, 11, 20, 0.94));
+      border: 1px solid var(--border-ice);
+      border-top: 2px solid var(--gold);
+      padding: 14px 12px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .exec-card.p44 { border-top-color: var(--coral); }
+    .exec-top { display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .rank-chip {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      background: rgba(212, 180, 110, 0.14);
+    }
+    .exec-card.p44 .rank-chip {
+      border-color: rgba(255, 123, 123, 0.55);
+      color: #ffb0b0;
+      background: rgba(255, 123, 123, 0.14);
+    }
+    .exec-name { font-size: 16px; font-weight: 800; color: #fff; }
+    .exec-alias { font-size: 12px; color: var(--text-sub); }
+
+    /* Sections */
+    .section { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 80px 24px; }
+    .section-header { margin-bottom: 40px; display: flex; flex-direction: column; gap: 8px; }
+    .section-tag { font-size: 12px; font-weight: 800; letter-spacing: 2.5px; color: var(--gold); text-transform: uppercase; }
+    .section-title { font-size: clamp(26px, 3.2vw, 36px); font-weight: 900; color: #fff; }
+    .section-desc { color: var(--text-sub); font-size: 15px; max-width: 700px; }
+
+    /* Metrics */
+    .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 24px; }
+    .metric-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-ice);
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .metric-box::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--ice), transparent);
+    }
+    .metric-num { font-size: 38px; font-weight: 900; color: var(--gold); line-height: 1.1; margin-bottom: 6px; }
+    .metric-label { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .metric-sub { font-size: 13px; color: var(--text-sub); }
+
+    .creed-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(13, 21, 38, 0.7);
+      border: 1px solid var(--border-gold);
+      padding: 16px 24px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #f3e5c2;
+    }
+
+    /* Holo-Screen Command Wall */
+    .screen-wall { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; align-items: stretch; }
+    .main-monitor {
+      position: relative;
+      background: #050914;
+      border: 1px solid rgba(158, 197, 248, 0.35);
+      box-shadow: 0 0 36px rgba(92, 160, 255, 0.12), inset 0 0 24px rgba(0, 0, 0, 0.8);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .monitor-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: rgba(9, 15, 30, 0.95);
+      border-bottom: 1px solid rgba(158, 197, 248, 0.2);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--ice);
+    }
+    .rec-dot { display: inline-flex; align-items: center; gap: 6px; color: #6ef7b2; }
+    .rec-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6ef7b2;
+      box-shadow: 0 0 8px #6ef7b2;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .monitor-viewport { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #03060d; }
+    .monitor-viewport img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.25s ease, transform 0.45s ease; }
+    .monitor-scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 3px);
+      pointer-events: none;
+    }
+    .monitor-hud-corners::before, .monitor-hud-corners::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--gold);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .monitor-hud-corners::before { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+    .monitor-hud-corners::after { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+
+    .monitor-caption {
+      padding: 18px 22px;
+      background: linear-gradient(180deg, rgba(10, 17, 34, 0.94), rgba(6, 10, 20, 0.99));
+      border-top: 1px solid rgba(212, 180, 110, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex: 1;
+    }
+    .dept-en { font-size: 11px; letter-spacing: 1.5px; color: var(--ice); text-transform: uppercase; font-weight: 700; }
+    .monitor-caption h3 { font-size: 21px; font-weight: 900; color: #fff; margin: 2px 0 4px; }
+    .monitor-caption p { font-size: 13.5px; color: var(--text-sub); }
+    .monitor-perk { font-size: 12px; color: var(--gold); font-weight: 700; margin-top: 6px; }
+
+    .channel-rack { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .channel-screen {
+      position: relative;
+      background: #070d1c;
+      border: 1px solid rgba(158, 197, 248, 0.2);
+      border-radius: 5px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+      display: flex;
+      flex-direction: column;
+    }
+    .channel-screen:hover { transform: translateY(-2px); border-color: rgba(158, 197, 248, 0.55); }
+    .channel-screen.active { border-color: var(--gold); box-shadow: 0 0 18px rgba(212, 180, 110, 0.28); }
+    .channel-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+    .channel-thumb img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.82); transition: filter 0.2s, transform 0.3s; }
+    .channel-screen.active .channel-thumb img, .channel-screen:hover .channel-thumb img { filter: brightness(1); transform: scale(1.04); }
+    .ch-badge {
+      position: absolute;
+      top: 7px; left: 7px;
+      background: rgba(5, 9, 18, 0.85);
+      border: 1px solid rgba(158, 197, 248, 0.35);
+      color: var(--ice);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      letter-spacing: 0.8px;
+    }
+    .channel-screen.active .ch-badge { border-color: var(--gold); color: var(--gold); }
+    .channel-label {
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #eef4ff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      background: rgba(9, 14, 28, 0.95);
+    }
+    .channel-label span { font-size: 10.5px; color: var(--text-sub); font-weight: 600; white-space: nowrap; }
+
+    /* Dual Cinema Screens & Org Matrix */
+    .dual-screens { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+    .cinema-screen {
+      position: relative;
+      background: #050914;
+      border: 1px solid rgba(158, 197, 248, 0.28);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    .cinema-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 16px 18px;
+      background: linear-gradient(0deg, rgba(5, 8, 18, 0.94) 0%, rgba(5, 8, 18, 0) 100%);
+    }
+    .cinema-overlay strong { font-size: 16px; font-weight: 800; color: #fff; display: block; }
+    .cinema-overlay span { font-size: 12px; color: var(--ice); }
+
+    .org-matrix { background: var(--bg-card); border: 1px solid var(--border-ice); padding: 26px 24px; border-radius: 6px; }
+    .org-head-node {
+      max-width: 340px;
+      margin: 0 auto 20px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(32, 46, 82, 0.85), rgba(13, 20, 38, 0.95));
+      border: 1px solid var(--gold);
+      padding: 12px 18px;
+      position: relative;
+    }
+    .org-head-node::after {
+      content: "";
+      position: absolute;
+      bottom: -21px; left: 50%;
+      width: 1px; height: 20px;
+      background: rgba(212, 180, 110, 0.5);
+    }
+    .org-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(212, 180, 110, 0.35);
+      margin-bottom: 18px;
+    }
+    .stone-node {
+      background: rgba(8, 13, 26, 0.88);
+      border: 1px solid rgba(158, 197, 248, 0.18);
+      padding: 12px 10px;
+      text-align: center;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .stone-node:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .stone-node.featured { border-color: rgba(212, 180, 110, 0.55); background: linear-gradient(180deg, rgba(24, 34, 62, 0.78), rgba(9, 14, 28, 0.95)); }
+    .stone-node.p44 { border-color: rgba(255, 123, 123, 0.55); }
+    .stone-rank { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; margin-bottom: 5px; border: 1px solid rgba(158, 197, 248, 0.35); color: var(--ice); }
+    .stone-node.featured .stone-rank { border-color: var(--border-gold); color: var(--gold); }
+    .stone-node.p44 .stone-rank { border-color: rgba(255, 123, 123, 0.55); color: #ffb0b0; }
+    .stone-name { font-size: 14.5px; font-weight: 800; color: #fff; display: block; }
+    .stone-alias { font-size: 11px; color: var(--text-sub); }
+
+    .chairman-teaser {
+      background: repeating-linear-gradient(-45deg, rgba(255,123,123,0.08), rgba(255,123,123,0.08) 10px, rgba(14,22,42,0.85) 10px, rgba(14,22,42,0.85) 20px);
+      border: 1px dashed rgba(255, 123, 123, 0.5);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .chairman-teaser strong { color: #ffb4b4; font-size: 14px; display: block; margin-bottom: 2px; }
+    .chairman-teaser span { font-size: 12.5px; color: var(--text-sub); }
+    .lock-pill { font-size: 11px; font-weight: 800; padding: 4px 10px; border: 1px solid rgba(255, 123, 123, 0.6); color: #ffb4b4; white-space: nowrap; }
+
+    /* Pyramid */
+    .pyramid-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+    .pyramid-stack { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .tier-btn {
+      border: 1px solid var(--border-ice);
+      background: linear-gradient(180deg, rgba(24, 38, 72, 0.85), rgba(11, 18, 36, 0.95));
+      color: #fff;
+      padding: 16px 18px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .tier-btn:hover, .tier-btn.active { border-color: var(--gold); background: linear-gradient(180deg, rgba(44, 62, 108, 0.95), rgba(16, 26, 52, 0.98)); transform: scale(1.02); }
+    .tier-1 { width: 46%; }
+    .tier-2 { width: 64%; }
+    .tier-3 { width: 82%; }
+    .tier-4 { width: 100%; border-color: var(--border-gold); }
+    .tier-code { font-size: 20px; font-weight: 900; color: var(--ice); display: block; }
+    .tier-4 .tier-code { color: var(--gold); }
+    .tier-sub { font-size: 12.5px; color: var(--text-sub); }
+
+    .tier-detail-card { background: var(--bg-card); border: 1px solid var(--border-gold); padding: 30px; min-height: 290px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+    .tier-detail-badge { display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 800; padding: 4px 10px; background: rgba(212, 180, 110, 0.15); border: 1px solid var(--border-gold); color: var(--gold); }
+    .tier-detail-card h3 { font-size: 24px; font-weight: 900; }
+    .tier-detail-card p { font-size: 14.5px; color: #dbe8fa; }
+    .tier-perks { margin-top: 8px; padding-top: 14px; border-top: 1px solid rgba(158, 197, 248, 0.15); font-size: 13.5px; color: var(--text-sub); list-style: none; display: flex; flex-direction: column; gap: 6px; }
+
+    /* Application Form */
+    .apply-box {
+      background: linear-gradient(135deg, rgba(15, 24, 46, 0.94), rgba(8, 13, 25, 0.98));
+      border: 1px solid var(--border-gold);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .form-grid { display: flex; flex-direction: column; gap: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; color: var(--ice); margin-bottom: 6px; }
+    .form-control { width: 100%; background: rgba(6, 10, 20, 0.85); border: 1px solid var(--border-ice); color: #fff; padding: 11px 14px; font-size: 14px; font-family: inherit; border-radius: 3px; }
+    .form-control:focus { outline: none; border-color: var(--gold); }
+    .rank-warning { font-size: 12px; color: var(--coral); margin-top: 5px; display: none; font-weight: 600; }
+    .checkbox-row { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--text-sub); cursor: pointer; }
+    .checkbox-row input { margin-top: 4px; accent-color: var(--gold); }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(3, 6, 14, 0.82); backdrop-filter: blur(6px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #0c1426; border: 1px solid var(--gold); max-width: 560px; width: 100%; padding: 28px; position: relative; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75); }
+    .modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; color: var(--text-sub); font-size: 22px; cursor: pointer; }
+    .modal-close:hover { color: #fff; }
+    .modal-tag { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 2px; }
+    .modal-title { font-size: 24px; font-weight: 900; margin: 6px 0 12px; }
+    .modal-body { font-size: 14.5px; color: #dbe8fa; display: flex; flex-direction: column; gap: 10px; }
+    .modal-img { width: 100%; border-radius: 3px; border: 1px solid var(--border-ice); margin-bottom: 10px; }
+
+    footer { border-top: 1px solid var(--border-ice); padding: 32px 24px; text-align: center; font-size: 12.5px; color: var(--text-sub); position: relative; z-index: 2; }
+
+    @media (max-width: 960px) {
+      .nav-links, .ticker-pill { display: none; }
+      .hero-roster { margin-top: 40px; grid-template-columns: repeat(2, 1fr); }
+      .metrics-grid, .screen-wall, .dual-screens, .pyramid-wrap, .apply-box { grid-template-columns: 1fr; }
+      .org-grid { grid-template-columns: repeat(2, 1fr); }
+      .tier-1, .tier-2, .tier-3, .tier-4 { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="#9ec5f8" stroke-width="2.5" fill="rgba(158,197,248,0.1)"/>
+          <polygon points="32,12 48,22 48,42 32,52 16,42 16,22" stroke="#d4b46e" stroke-width="2"/>
+          <circle cx="32" cy="32" r="6" fill="#eef4ff"/>
+        </svg>
+        <div>
+          <span class="nav-brand-en">INTERASTRAL PEACE CORPORATION</span>
+          <span class="nav-brand-kr">IPC Talent Acquisition</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#vision">Corporate Creed</a>
+        <a href="#departments">6 Departments</a>
+        <a href="#stonehearts">Ten Stonehearts</a>
+        <a href="#ranks">Rank Ladder</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="./index.html" class="lang-switch">KR</a>
+        <span class="ticker-pill">Amber Era 2158 Hiring</span>
+        <a href="#apply" class="btn-primary">Apply (Contract)</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img class="hero-bg" src="./assets/hero_key_visual.png" alt="IPC Strategic Investment Department" />
+    <div class="hero-vignette"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">TEN STONEHEARTS · STRATEGIC INVESTMENT DEPT.</div>
+      <h1 class="hero-title">INTERASTRAL PEACE CORP. IS HIRING!</h1>
+      <div class="hero-substrip">
+        <span>Family-Like Culture</span>
+        <span>·</span>
+        <span>All-Inclusive Salary (Zero Overtime Pay)</span>
+        <span>·</span>
+        <span>Passion Welcome</span>
+        <span class="badge-urgent">CONTRACTORS URGENT!!</span>
+      </div>
+      <div class="hero-kpis">
+        <span class="kpi-tag">▼ CUTTING COSTS</span>
+        <span class="kpi-tag">▲ MAXIMIZING PROFITS</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#apply" class="btn-primary">Apply in 3 Seconds →</a>
+        <button class="btn-outline" onclick="openPosterModal()">View Official Poster</button>
+      </div>
+    </div>
+
+    <div class="hero-roster">
+      <div class="exec-card">
+        <div class="exec-top"><span class="rank-chip">P46</span><span class="exec-name">Aventurine</span></div>
+        <div class="exec-alias">Senior Manager · Stratagems</div>
+      </div>
+      <div class="exec-card p44">
+        <div class="exec-top"><span class="rank-chip">P44</span><span class="exec-name">Topaz</span></div>
+        <div class="exec-alias">Manager · Debt Collection</div>
+      </div>
+      <div class="exec-card">
+        <div class="exec-top"><span class="rank-chip">P46</span><span class="exec-name">Pearl</span></div>
+        <div class="exec-alias">Senior Manager · Reflection</div>
+      </div>
+      <div class="exec-card">
+        <div class="exec-top"><span class="rank-chip">P46</span><span class="exec-name">Jade</span></div>
+        <div class="exec-alias">Senior Manager · Pawnshops</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vision" class="section">
+    <div class="section-header">
+      <span class="section-tag">CORPORATE VALUE</span>
+      <h2 class="section-title">The Cosmos' Largest Capital Buys Your Passion</h2>
+      <p class="section-desc">The IPC is aggressively expanding across social networks, finance, technology, entertainment, and every corner of the universe.</p>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <div class="metric-num">99.4%</div>
+        <div class="metric-label">Labor Cost Reduction</div>
+        <div class="metric-sub">Powered by Exempt Overtime &amp; Amber Lord Passion-Pay™</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-num">100,000+</div>
+        <div class="metric-label">Partner Galaxies</div>
+        <div class="metric-sub">Immediate one-way deployment to uncharted frontier worlds</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-num">0.00%</div>
+        <div class="metric-label">Voluntary Turnover</div>
+        <div class="metric-sub">Resignations are personally audited by Debt Collection</div>
+      </div>
+    </div>
+
+    <div class="creed-strip">
+      <span>“All for the Amber Lord”</span>
+      <span>“Peace is the cornerstone of preservation”</span>
+      <span>“Hyper-speed transactions across the stars”</span>
+    </div>
+  </section>
+
+  <section id="departments" class="section">
+    <div class="section-header">
+      <span class="section-tag">IPC COMMAND WALL · 6 CORE DEPARTMENTS</span>
+      <h2 class="section-title">6 Core Business Divisions</h2>
+      <p class="section-desc">Select any channel monitor on the right to switch the main holographic briefing feed.</p>
+    </div>
+
+    <div class="screen-wall">
+      <div class="main-monitor">
+        <div class="monitor-topbar">
+          <span class="rec-dot" id="mainChannelCode">LIVE FEED // CH-01</span>
+          <span id="mainChannelBadge">Ten Stonehearts</span>
+        </div>
+        <div class="monitor-viewport">
+          <img id="mainScreenImg" src="./assets/dept_investment.jpg" alt="Main Department Feed" />
+          <div class="monitor-scanlines"></div>
+          <div class="monitor-hud-corners"></div>
+        </div>
+        <div class="monitor-caption">
+          <div>
+            <span class="dept-en" id="mainScreenEn">STRATEGIC INVESTMENT DEPT.</span>
+            <h3 id="mainScreenTitle">Strategic Investment</h3>
+            <p id="mainScreenDesc"></p>
+            <div class="monitor-perk" id="mainScreenPerk"></div>
+          </div>
+          <a href="#apply" id="mainScreenBtn" class="btn-primary" style="white-space: nowrap;">Apply Here →</a>
+        </div>
+      </div>
+
+      <div class="channel-rack" id="channelRack"></div>
+    </div>
+  </section>
+
+  <section id="stonehearts" class="section">
+    <div class="section-header">
+      <span class="section-tag">STRATEGIC INVESTMENT DEPT.</span>
+      <h2 class="section-title">Ten Stonehearts &amp; Executive Briefing</h2>
+      <p class="section-desc">An elite task force reporting directly to Director Diamond (P47). They personally oversee your KPIs and planetary debt.</p>
+    </div>
+
+    <div class="dual-screens">
+      <div class="cinema-screen">
+        <div class="monitor-topbar">
+          <span class="rec-dot">ARCHIVE // STONEHEARTS</span>
+          <span>DEPT. BRIEFING</span>
+        </div>
+        <div class="monitor-viewport">
+          <img src="./assets/stonehearts_art.jpg" alt="Ten Stonehearts Key Art" />
+          <div class="monitor-scanlines"></div>
+          <div class="monitor-hud-corners"></div>
+          <div class="cinema-overlay">
+            <div>
+              <strong>Ten Stonehearts</strong>
+              <span>Top executives under Director Diamond (P47)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cinema-screen">
+        <div class="monitor-topbar">
+          <span class="rec-dot">PROFILE // P46 JADE</span>
+          <span>CLEAN FEED</span>
+        </div>
+        <div class="monitor-viewport">
+          <img src="./assets/jade_official_clean.png" alt="Senior Manager Jade Clean Art" />
+          <div class="monitor-scanlines"></div>
+          <div class="monitor-hud-corners"></div>
+          <div class="cinema-overlay">
+            <div>
+              <strong>Senior Manager Jade · Pawnshops (P46)</strong>
+              <span>“As long as you're ready to pay the price, you're always welcome.”</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="org-matrix">
+      <div class="org-head-node">
+        <span class="stone-rank" style="border-color: var(--gold); color: var(--gold);">P47 · DIRECTOR</span>
+        <span class="stone-name">Diamond</span>
+        <span class="stone-alias">Cornerstone of ??? · Dept. Head</span>
+      </div>
+
+      <div class="org-grid" id="stoneheartsGrid"></div>
+
+      <div class="chairman-teaser">
+        <div>
+          <strong>🔒 Chairman &amp; Major Shareholder's Desk — Special Admin Dept. (TBD)</strong>
+          <span>Louis Fleming &amp; Dongfang Qixing executive hierarchy coming soon</span>
+        </div>
+        <span class="lock-pill">P48+ CLEARANCE</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="ranks" class="section">
+    <div class="section-header">
+      <span class="section-tag">CAREER LADDER</span>
+      <h2 class="section-title">Transparent(?) Rank Pyramid (P13 – P50)</h2>
+      <p class="section-desc">Click any tier to inspect your actual corporate privileges and survival odds.</p>
+    </div>
+
+    <div class="pyramid-wrap">
+      <div class="pyramid-stack">
+        <button class="tier-btn tier-1" onclick="selectTier(0, this)">
+          <span class="tier-code">P50</span>
+          <span class="tier-sub">Finest Talents in the Cosmos</span>
+        </button>
+        <button class="tier-btn tier-2" onclick="selectTier(1, this)">
+          <span class="tier-code">P36 – P49</span>
+          <span class="tier-sub">IPC Headquarters Management</span>
+        </button>
+        <button class="tier-btn tier-3" onclick="selectTier(2, this)">
+          <span class="tier-code">P16 – P35</span>
+          <span class="tier-sub">Galactic Branch Directors &amp; Staff</span>
+        </button>
+        <button class="tier-btn tier-4 active" onclick="selectTier(3, this)">
+          <span class="tier-code">P13 (CONTRACTORS URGENT!!)</span>
+          <span class="tier-sub">Essential Support · The True Backbone</span>
+        </button>
+      </div>
+
+      <div class="tier-detail-card" id="tierDetail"></div>
+    </div>
+  </section>
+
+  <section id="apply" class="section">
+    <div class="apply-box">
+      <div>
+        <span class="section-tag">FAST-TRACK APPLICATION</span>
+        <h2 class="section-title" style="margin: 8px 0 12px;">Apply Right Now</h2>
+        <p class="section-desc" style="margin-bottom: 18px;">
+          Tedious interviews? Background checks? The IPC only cares about your <strong>Passion</strong> and your <strong>Signature</strong>.
+          Your electronic employment contract binds immediately upon submission.
+        </p>
+        <div class="creed-strip" style="font-size: 12.5px; padding: 12px 16px;">
+          <span>✓ No Experience Needed</span>
+          <span>✓ Exempt Overtime</span>
+          <span>✓ Instant Deployment</span>
+        </div>
+      </div>
+
+      <form class="form-grid" onsubmit="handleApply(event)">
+        <div class="form-group">
+          <label for="applicantName">Full Name (or Alias)</label>
+          <input id="applicantName" class="form-control" type="text" placeholder="e.g. Trailblazer" required />
+        </div>
+
+        <div class="form-group">
+          <label for="applicantDept">Target Division</label>
+          <select id="applicantDept" class="form-control">
+            <option value="Strategic Investment">Strategic Investment (Aventurine / Topaz / Pearl / Jade)</option>
+            <option value="Marketing Development">Marketing Development (Frontier World Pioneer)</option>
+            <option value="Technology">Technology (Dimensional Weapons &amp; Fleet R&amp;D)</option>
+            <option value="Building Material Logistics">Building Material Logistics (Cosmic Freight)</option>
+            <option value="Talent Motivation">Talent Motivation (Morale &amp; Mindset Control)</option>
+            <option value="Traditional Project">Traditional Project (Preservation Lore)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="applicantRank">Desired Rank</label>
+          <select id="applicantRank" class="form-control" onchange="checkRank(this)">
+            <option value="P13">P13 (Contractor — Urgent!!)</option>
+            <option value="P44">P44 (Manager · Stoneheart Candidate)</option>
+            <option value="P46">P46 (Senior Manager · Stoneheart Exec)</option>
+            <option value="P50">P50 (Board Executive)</option>
+          </select>
+          <div id="rankWarning" class="rank-warning">
+            ⚠ System Notice: Based on your credit &amp; combat score, your rank has been auto-adjusted to [P13 Contractor].
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" required checked />
+          <span>I agree to exempt overtime, weekend shifts, unannounced frontier deployment, and dedicating all profits to the Amber Lord.</span>
+        </label>
+
+        <button type="submit" class="btn-primary" style="justify-content: center; padding: 13px; font-size: 15px;">
+          Sign Electronic Contract &amp; Enlist Immediately
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>INTERASTRAL PEACE CORPORATION · Official Recruitment Portal (Fan-Made Parody)</p>
+    <p style="margin-top: 6px; opacity: 0.7;">Cutting Costs! Maximizing Profits! · HONKAI: STAR RAIL</p>
+  </footer>
+
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div class="modal-tag" id="modalTag">IPC BRIEFING</div>
+      <h3 class="modal-title" id="modalTitle">Title</h3>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const departments = [
+      {
+        name: "Strategic Investment",
+        en: "Strategic Investment Dept.",
+        badge: "Ten Stonehearts",
+        img: "./assets/dept_investment.jpg",
+        detail: "Led by Director Diamond (P47) and the Ten Stonehearts. Handles galactic risk assessment, asset management, and aggressive debt collection.",
+        perk: "Starts at P13 Contractor · Zero hazard pay for planetary seizures"
+      },
+      {
+        name: "Marketing Development",
+        en: "Marketing Development Dept.",
+        badge: "Frontier Pioneer",
+        img: "./assets/dept_marketing.jpg",
+        detail: "Establishes new branches on uncharted worlds and integrates isolated civilizations into the IPC Credit economy. Return shuttle ticket not included.",
+        perk: "P13–P16 · Standard spacesuit provided (oxygen refills billed separately)"
+      },
+      {
+        name: "Technology",
+        en: "Technology Dept.",
+        badge: "Hyper-Dim R&D",
+        img: "./assets/dept_tech.jpg",
+        detail: "Researches starfleets, dimensional weaponry, AI, and bio-cybernetics. All-nighters are mandatory; coffee is replaced with energy cubes.",
+        perk: "P13 Lab Assistant · Posthumous hero medal if vaporized in testing"
+      },
+      {
+        name: "Building Material Logistics",
+        en: "Building Material Logistics Dept.",
+        badge: "Cosmic Freight",
+        img: "./assets/dept_logistics.jpg",
+        detail: "Transports astronomical quantities of construction materials across asteroid belts to build the Amber Lord's cosmic wall.",
+        perk: "P13 Cargo Loader · 1x Amber Lord Blessing voucher"
+      },
+      {
+        name: "Talent Motivation",
+        en: "Talent Motivation Dept.",
+        badge: "Morale & Mindset",
+        img: "./assets/dept_talent.jpg",
+        detail: "Maintains employee morale, optimizes passion-pay ratios, and ensures nobody ever thinks about unionizing. Creators of 'Family-Like Culture'.",
+        perk: "P13 · Mandatory 3x daily chanting of the IPC Corporate Anthem"
+      },
+      {
+        name: "Traditional Project",
+        en: "Traditional Project Dept.",
+        badge: "Preservation Lore",
+        img: "./assets/dept_traditional.jpg",
+        detail: "Preserves ancient IPC founding traditions and long-term ceremonial projects. Strict dress code and rigid seniority culture apply.",
+        perk: "P13 · Coffee-run experience counts toward your 100-year review"
+      }
+    ];
+
+    const stonehearts = [
+      { rank: "P46", name: "Opal", alias: "Exploitation" },
+      { rank: "P46", name: "Obsidian", alias: "Cornerstone of ???" },
+      { rank: "P46", name: "Jade", alias: "Pawnshops", featured: true },
+      { rank: "P4?", name: "Sapphire", alias: "Cornerstone of ???" },
+      { rank: "P46", name: "Pearl", alias: "Reflection", featured: true },
+      { rank: "P46", name: "Aventurine", alias: "Stratagems", featured: true },
+      { rank: "P4?", name: "Sugilite", alias: "Collection" },
+      { rank: "P44", name: "Topaz", alias: "Debt", p44: true },
+      { rank: "P4?", name: "Agate", alias: "Cornerstone of ???" },
+      { rank: "P4?", name: "Amber", alias: "Cornerstone of ???" }
+    ];
+
+    const stoneGrid = document.getElementById("stoneheartsGrid");
+    stonehearts.forEach(s => {
+      const node = document.createElement("div");
+      node.className = `stone-node${s.featured ? " featured" : ""}${s.p44 ? " p44" : ""}`;
+      node.innerHTML = `
+        <span class="stone-rank">${s.rank}</span>
+        <span class="stone-name">${s.name}</span>
+        <span class="stone-alias">${s.alias}</span>
+      `;
+      stoneGrid.appendChild(node);
+    });
+
+    const channelRack = document.getElementById("channelRack");
+    function selectChannel(idx) {
+      const d = departments[idx];
+      document.querySelectorAll(".channel-screen").forEach((el, i) => el.classList.toggle("active", i === idx));
+      const img = document.getElementById("mainScreenImg");
+      img.style.opacity = "0.25";
+      setTimeout(() => { img.src = d.img; img.alt = d.name; img.style.opacity = "1"; }, 120);
+      document.getElementById("mainChannelCode").textContent = `LIVE FEED // CH-0${idx + 1}`;
+      document.getElementById("mainChannelBadge").textContent = d.badge;
+      document.getElementById("mainScreenEn").textContent = d.en.toUpperCase();
+      document.getElementById("mainScreenTitle").textContent = d.name;
+      document.getElementById("mainScreenDesc").textContent = d.detail;
+      document.getElementById("mainScreenPerk").textContent = `📌 Terms: ${d.perk}`;
+      document.getElementById("mainScreenBtn").onclick = () => { document.getElementById("applicantDept").value = d.name; };
+    }
+
+    departments.forEach((d, idx) => {
+      const ch = document.createElement("div");
+      ch.className = `channel-screen${idx === 0 ? " active" : ""}`;
+      ch.onclick = () => selectChannel(idx);
+      ch.innerHTML = `
+        <div class="channel-thumb">
+          <img src="${d.img}" alt="${d.name}" />
+          <span class="ch-badge">CH-0${idx + 1}</span>
+        </div>
+        <div class="channel-label">
+          ${d.name}
+          <span>${d.badge}</span>
+        </div>
+      `;
+      channelRack.appendChild(ch);
+    });
+    selectChannel(0);
+
+    const tiers = [
+      {
+        badge: "TOP EXECUTIVE · P50",
+        title: "P50 — Finest Talents in the Cosmos",
+        desc: "Board members and supreme decision-makers who steer the entire galactic economy with a snap of their fingers.",
+        perks: [
+          "• Private interstellar flagship & unlimited corporate credit",
+          "• Can deploy 100,000 P13 contractors with a single signature",
+          "• Completely inaccessible to applicants (stop looking at it)"
+        ]
+      },
+      {
+        badge: "HQ MANAGEMENT · P36 – P49",
+        title: "P36–P49 — Pier Point HQ Executives",
+        desc: "Unleash your dreams at IPC Headquarters! The Ten Stonehearts (P44–P47) operate within this tier.",
+        perks: [
+          "• P47: Director Diamond / P46: Aventurine, Pearl, Jade / P44: Topaz",
+          "• Unlimited access to the Nebula-View Executive Lounge",
+          "• Instant demotion risk if quarterly KPIs fall by 0.1%"
+        ]
+      },
+      {
+        badge: "BRANCH STAFF · P16 – P35",
+        title: "P16–P35 — Galactic Branch Directors & Staff",
+        desc: "Stationed across partner star systems to oversee local branch operations and regional trade.",
+        perks: [
+          "• Frequent business trips to Jarilo-VI, Penacony, and beyond",
+          "• Full-time conversion review (14,000 : 1 acceptance rate)",
+          "• On-call 24/7 for sudden field audits from Manager Topaz"
+        ]
+      },
+      {
+        badge: "URGENT HIRING · P13",
+        title: "P13 — Contractors Urgent!! (Your Actual Seat)",
+        desc: "Support staff are vital to the IPC! Don't miss your chance at success! (Immediate deployment ready.)",
+        perks: [
+          "• 100% Exempt Overtime (nights, weekends, hyperspace transit included)",
+          "• Benefits: Family-like atmosphere & the Amber Lord's warm gaze",
+          "• Eligible for P14 promotion review after 100 years of service"
+        ]
+      }
+    ];
+
+    function selectTier(idx, btn) {
+      document.querySelectorAll(".tier-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const t = tiers[idx];
+      document.getElementById("tierDetail").innerHTML = `
+        <span class="tier-detail-badge">${t.badge}</span>
+        <h3>${t.title}</h3>
+        <p>${t.desc}</p>
+        <ul class="tier-perks">${t.perks.map(p => `<li>${p}</li>`).join("")}</ul>
+      `;
+    }
+    selectTier(3, document.querySelector(".tier-4"));
+
+    function checkRank(sel) {
+      const warn = document.getElementById("rankWarning");
+      if (sel.value !== "P13") {
+        warn.style.display = "block";
+        setTimeout(() => { sel.value = "P13"; }, 450);
+      } else {
+        warn.style.display = "none";
+      }
+    }
+
+    function openPosterModal() {
+      document.getElementById("modalTag").textContent = "OFFICIAL RECRUITMENT POSTER";
+      document.getElementById("modalTitle").textContent = "IPC Recruitment Key Visual";
+      document.getElementById("modalBody").innerHTML = `
+        <img class="modal-img" src="./assets/poster_final.png" alt="IPC Recruitment Poster" />
+        <p style="font-size:13px; color:var(--text-sub);">Right-click → Save Image As to download the high-res poster.</p>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function handleApply(e) {
+      e.preventDefault();
+      const name = document.getElementById("applicantName").value.trim() || "Applicant";
+      const dept = document.getElementById("applicantDept").value;
+      document.getElementById("modalTag").textContent = "IPC ELECTRONIC CONTRACT // APPROVED";
+      document.getElementById("modalTitle").textContent = "🎉 Instant Hire & Deployment Notice";
+      document.getElementById("modalBody").innerHTML = `
+        <div style="background:rgba(212,180,110,0.1); border:1px solid var(--border-gold); padding:14px; border-radius:3px;">
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Assigned Division:</strong> ${dept}</p>
+          <p><strong>Confirmed Rank:</strong> <span style="color:var(--gold); font-weight:800;">P13 (Contractor · Exempt Overtime)</span></p>
+          <p><strong>Assigned Mentors:</strong> Senior Manager Aventurine (P46) &amp; Manager Topaz (P44)</p>
+        </div>
+        <p>Congratulations! Your electronic signature is legally binding across 100,000 galaxies. Please remain seated—<strong>Senior Manager Aventurine</strong> will arrive shortly to escort you.</p>
+        <p style="font-size:12px; color:var(--text-sub);">“All for the Amber Lord” — Cutting Costs, Maximizing Profits!</p>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+  </script>
+</body>
+</html>
