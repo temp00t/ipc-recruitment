@@ -604,6 +604,134 @@
         height: 56px;
       }
     }
+
+    /* Floating IPC Official BGM Player */
+    .ipc-player {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      width: 310px;
+      background: rgba(10, 16, 32, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold);
+      border-radius: 6px;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.72), 0 0 24px rgba(230, 195, 115, 0.12);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ipc-player-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ipc-player-badge {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ipc-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+    .ipc-eq span {
+      width: 2.5px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 1px;
+      transition: height 0.2s;
+    }
+    .ipc-player.playing .ipc-eq span {
+      animation: eqBounce 0.7s ease-in-out infinite alternate;
+    }
+    .ipc-player.playing .ipc-eq span:nth-child(2) { animation-delay: 0.18s; }
+    .ipc-player.playing .ipc-eq span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes eqBounce {
+      from { height: 3px; }
+      to { height: 11px; }
+    }
+    .ipc-player-min {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 5px;
+    }
+    .ipc-player-min:hover { color: #fff; }
+    .ipc-player-select {
+      width: 100%;
+      background: #060a14;
+      color: #eef4ff;
+      border: 1px solid var(--border-ice);
+      border-radius: 3px;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .ipc-player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ipc-player-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ipc-btn {
+      background: rgba(158, 197, 248, 0.1);
+      border: 1px solid var(--border-ice);
+      color: #eef4ff;
+      border-radius: 3px;
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ipc-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .ipc-btn.play {
+      background: linear-gradient(135deg, #f3c65f 0%, #c9922c 100%);
+      color: #0b101b;
+      border: none;
+      min-width: 72px;
+    }
+    .ipc-vol {
+      width: 74px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .ipc-player.minimized {
+      width: auto;
+      padding: 8px 12px;
+    }
+    .ipc-player.minimized .ipc-player-select,
+    .ipc-player.minimized .ipc-player-controls {
+      display: none;
+    }
+    @media (max-width: 600px) {
+      .ipc-player {
+        right: 12px;
+        bottom: 12px;
+        width: calc(100% - 24px);
+      }
+    }
     .cinema-screen .monitor-viewport img {
       object-position: center;
     }
@@ -1517,6 +1645,31 @@
     <p style="margin-top: 6px; opacity: 0.7;">원가는 내리고! 수익은 올리고! · HONKAI: STAR RAIL</p>
   </footer>
 
+  <!-- Floating IPC Official BGM Player -->
+  <aside id="ipcPlayer" class="ipc-player" aria-label="스타피스 컴퍼니 공식 사운드트랙 플레이어">
+    <div class="ipc-player-top">
+      <div class="ipc-player-badge">
+        <div class="ipc-eq" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span>IPC OFFICIAL BGM</span>
+      </div>
+      <button type="button" class="ipc-player-min" onclick="togglePlayerMinimize()" title="접기/펼치기">▾</button>
+    </div>
+    <select id="bgmSelect" class="ipc-player-select" onchange="selectBgmTrack(Number(this.value), true)">
+      <option value="0">01. 어벤츄린풍 카지노 스윙 재즈</option>
+      <option value="1">02. IPC 우주 자본 오케스트라</option>
+      <option value="2">03. 스타피스 컴퍼니 공식 CM송 (보컬)</option>
+    </select>
+    <div class="ipc-player-controls">
+      <div class="ipc-player-btns">
+        <button type="button" class="ipc-btn" onclick="stepBgmTrack(-1)" aria-label="이전 곡">◀</button>
+        <button type="button" id="bgmPlayBtn" class="ipc-btn play" onclick="toggleBgmPlay()">▶ 재생</button>
+        <button type="button" class="ipc-btn" onclick="stepBgmTrack(1)" aria-label="다음 곡">▶</button>
+      </div>
+      <input type="range" id="bgmVol" class="ipc-vol" min="0" max="1" step="0.05" value="0.55" oninput="setBgmVolume(this.value)" aria-label="음량" />
+    </div>
+    <audio id="ipcAudio" preload="metadata"></audio>
+  </aside>
+
   <!-- Universal Modal -->
   <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal-card">
@@ -1780,6 +1933,9 @@
       const overlay = document.getElementById("entryBannerOverlay");
       overlay.classList.remove("open");
       document.body.style.overflow = "";
+      if (!bgmStartedOnce) {
+        startBgmAuto();
+      }
       if (scrollToApply) {
         const applyEl = document.getElementById("apply");
         if (applyEl) applyEl.scrollIntoView({ behavior: "smooth" });
@@ -1839,6 +1995,76 @@
     }
     window.addEventListener("resize", renderStoneheartsCarousel);
     renderStoneheartsCarousel();
+
+    // IPC Official BGM Player
+    const bgmTracks = [
+      "./assets/bgm_aventurine_jazz.mp3",
+      "./assets/bgm_ipc_orchestra.mp3",
+      "./assets/bgm_ipc_cmsong.mp3"
+    ];
+    let currentBgmIdx = 0;
+    let bgmStartedOnce = false;
+    const ipcAudio = document.getElementById("ipcAudio");
+    const ipcPlayer = document.getElementById("ipcPlayer");
+    const bgmPlayBtn = document.getElementById("bgmPlayBtn");
+    const bgmSelect = document.getElementById("bgmSelect");
+
+    ipcAudio.src = bgmTracks[0];
+    ipcAudio.volume = 0.55;
+    ipcAudio.addEventListener("ended", () => stepBgmTrack(1));
+
+    function updateBgmUi(isPlaying) {
+      if (isPlaying) {
+        ipcPlayer.classList.add("playing");
+        bgmPlayBtn.textContent = "❚❚ 일시정지";
+      } else {
+        ipcPlayer.classList.remove("playing");
+        bgmPlayBtn.textContent = "▶ 재생";
+      }
+    }
+
+    function selectBgmTrack(idx, autoPlay = false) {
+      currentBgmIdx = (idx + bgmTracks.length) % bgmTracks.length;
+      bgmSelect.value = String(currentBgmIdx);
+      ipcAudio.src = bgmTracks[currentBgmIdx];
+      if (autoPlay) {
+        bgmStartedOnce = true;
+        ipcAudio.play().then(() => updateBgmUi(true)).catch(() => updateBgmUi(false));
+      } else {
+        updateBgmUi(false);
+      }
+    }
+
+    function stepBgmTrack(dir) {
+      selectBgmTrack(currentBgmIdx + dir, true);
+    }
+
+    function toggleBgmPlay() {
+      bgmStartedOnce = true;
+      if (ipcAudio.paused) {
+        ipcAudio.play().then(() => updateBgmUi(true)).catch(() => updateBgmUi(false));
+      } else {
+        ipcAudio.pause();
+        updateBgmUi(false);
+      }
+    }
+
+    function startBgmAuto() {
+      bgmStartedOnce = true;
+      if (ipcAudio.paused) {
+        ipcAudio.play().then(() => updateBgmUi(true)).catch(() => updateBgmUi(false));
+      }
+    }
+
+    function setBgmVolume(val) {
+      ipcAudio.volume = Number(val);
+    }
+
+    function togglePlayerMinimize() {
+      ipcPlayer.classList.toggle("minimized");
+      const btn = ipcPlayer.querySelector(".ipc-player-min");
+      btn.textContent = ipcPlayer.classList.contains("minimized") ? "▴" : "▾";
+    }
   </script>
 </body>
 </html>
