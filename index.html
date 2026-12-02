@@ -1313,19 +1313,58 @@
       padding-top: 12px;
     }
     @media (max-width: 780px) {
+      .entry-overlay {
+        align-items: flex-start;
+        padding: 14px;
+      }
       .entry-banner {
         grid-template-columns: 1fr;
       }
       .entry-visual img {
-        max-height: 220px;
-        min-height: 180px;
+        max-height: 200px;
+        min-height: 160px;
       }
       .entry-body {
-        padding: 22px 20px;
+        padding: 20px 18px;
+        gap: 12px;
       }
       .entry-grid {
         grid-template-columns: 1fr;
+        padding: 12px;
       }
+      .entry-actions {
+        flex-direction: column;
+      }
+      .entry-footnote {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+    }
+    @media (max-width: 600px) {
+      .nav-inner { padding: 10px 14px; gap: 8px; }
+      .nav-brand-en { font-size: 9px; letter-spacing: 1px; }
+      .nav-brand-kr { font-size: 13.5px; }
+      .nav-right .btn-primary { padding: 7px 10px; font-size: 12px; }
+      .hero { min-height: auto; }
+      .hero-content { padding: 32px 16px 22px; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-outline { width: 100%; justify-content: center; }
+      .hero-roster { margin-top: 16px; gap: 8px; }
+      .section { padding: 48px 16px; }
+      .org-matrix { padding: 18px 14px; }
+      .org-grid { gap: 8px; }
+      .chairman-briefing { padding: 20px 18px; }
+      .ipc-player {
+        right: 10px;
+        bottom: 10px;
+        width: calc(100% - 20px);
+        padding: 9px 12px;
+        gap: 6px;
+      }
+      .ipc-vol { display: none; }
+      footer { padding-bottom: 120px; }
     }
   </style>
 </head>
@@ -1483,7 +1522,7 @@
       <div class="metric-box">
         <div class="metric-num">99.4%</div>
         <div class="metric-label">인건비 원가 절감률</div>
-        <div class="metric-sub">포괄임금제 및 USER 열정 페이 시스템 완비</div>
+        <div class="metric-sub">포괄임금제 및 열정 페이 시스템 완비</div>
       </div>
       <div class="metric-box">
         <div class="metric-num">100,000+</div>
