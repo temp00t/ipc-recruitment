@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Interastral Peace Corporation (IPC) — Official Recruitment Portal</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://temp00t.github.io/ipc-recruitment/index_en.html" />
+  <meta property="og:title" content="Interastral Peace Corporation (IPC) — Dec 2026 Recruitment" />
+  <meta property="og:description" content="Family-Like Culture · Exempt Overtime · Passion Welcome | Apply now for P13 Contractor positions." />
+  <meta property="og:image" content="https://temp00t.github.io/ipc-recruitment/assets/hero_key_visual.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Interastral Peace Corporation (IPC) — Dec 2026 Recruitment" />
+  <meta name="twitter:description" content="Family-Like Culture · Exempt Overtime · Passion Welcome | Apply in 3 Seconds." />
+  <meta name="twitter:image" content="https://temp00t.github.io/ipc-recruitment/assets/hero_key_visual.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -619,9 +628,172 @@
     @media (max-width: 1120px) {
       .hero-side-motto { display: none; }
     }
+
+    /* Carousel */
+    .screens-carousel-wrap { position: relative; margin-bottom: 24px; }
+    .screens-viewport { overflow: hidden; border-radius: 6px; }
+    .dual-screens { display: flex; gap: 20px; transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+    .cinema-screen { flex: 0 0 calc((100% - 20px) / 2); min-width: 0; }
+    .carousel-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
+      width: 46px; height: 72px; border: 1px solid rgba(158, 197, 248, 0.22);
+      background: rgba(6, 10, 20, 0.28); backdrop-filter: blur(4px);
+      color: rgba(238, 244, 255, 0.72); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; border-radius: 4px;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+    }
+    .carousel-arrow:hover { background: rgba(13, 21, 38, 0.62); color: var(--gold); border-color: rgba(230, 195, 115, 0.65); }
+    .carousel-arrow.prev { left: 10px; }
+    .carousel-arrow.next { right: 10px; }
+    .carousel-arrow svg { width: 22px; height: 22px; fill: currentColor; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7)); }
+    .carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+    .carousel-dot { width: 22px; height: 4px; border-radius: 2px; border: none; background: rgba(158, 197, 248, 0.25); cursor: pointer; transition: background 0.2s, width 0.2s; }
+    .carousel-dot.active { background: var(--gold); width: 34px; }
+    @media (max-width: 960px) { .cinema-screen { flex: 0 0 100%; } }
+
+    /* 2026-12 Entry Recruitment Banner */
+    .entry-overlay {
+      position: fixed; inset: 0; z-index: 200; background: rgba(4, 7, 16, 0.92); backdrop-filter: blur(12px);
+      display: none; align-items: center; justify-content: center; padding: 20px; overflow-y: auto;
+    }
+    .entry-overlay.open { display: flex; }
+    .entry-banner {
+      position: relative; width: 100%; max-width: 880px;
+      background: linear-gradient(155deg, #0f1930 0%, #091020 65%, #121b33 100%);
+      border: 1px solid var(--border-gold); box-shadow: 0 30px 90px rgba(0,0,0,0.85);
+      border-radius: 4px; overflow: hidden; display: grid; grid-template-columns: 310px 1fr;
+    }
+    .entry-close {
+      position: absolute; top: 14px; right: 16px; z-index: 5; width: 34px; height: 34px; border-radius: 3px;
+      border: 1px solid var(--border-ice); background: rgba(6, 10, 20, 0.78); color: var(--text-sub);
+      font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .entry-close:hover { color: #fff; border-color: var(--gold); }
+    .entry-visual { position: relative; background: #060a14; border-right: 1px solid var(--border-ice); }
+    .entry-visual img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 320px; }
+    .entry-visual-badge {
+      position: absolute; top: 14px; left: 14px; background: rgba(6, 10, 20, 0.88);
+      border: 1px solid var(--gold); color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: 1.4px; padding: 5px 10px;
+    }
+    .entry-body { padding: 30px 32px 26px; display: flex; flex-direction: column; gap: 14px; }
+    .entry-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: 1.8px; color: var(--coral); }
+    .entry-kicker-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 8px var(--coral); }
+    .entry-title { font-family: 'Cinzel', 'Outfit', sans-serif; font-size: clamp(22px, 2.7vw, 28px); font-weight: 800; line-height: 1.25; color: #f8fbff; }
+    .entry-title span { display: inline-block; margin-top: 2px; background: linear-gradient(90deg, #f5d88c 0%, #e6c373 55%, #fff0c2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .entry-subtitle { font-size: 14px; color: var(--text-sub); }
+    .entry-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; background: rgba(6,10,20,0.55); border: 1px solid var(--border-ice); padding: 14px; border-radius: 3px; }
+    .entry-item-label { font-size: 11px; font-weight: 700; color: var(--ice); letter-spacing: 0.6px; margin-bottom: 2px; }
+    .entry-item-val { font-size: 13.5px; font-weight: 700; color: #fff; }
+    .entry-item-val.highlight { color: var(--gold); }
+    .entry-notice-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #d6e4fa; }
+    .entry-notice-list li::before { content: "▸ "; color: var(--gold); font-weight: 800; }
+    .entry-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .entry-actions .btn-primary, .entry-actions .btn-outline { flex: 1; justify-content: center; padding: 12px 16px; }
+    .entry-footnote { font-size: 11.5px; color: var(--text-sub); display: flex; justify-content: space-between; border-top: 1px solid rgba(158,197,248,0.12); padding-top: 12px; }
+    @media (max-width: 780px) { .entry-banner { grid-template-columns: 1fr; } .entry-visual img { max-height: 200px; min-height: 150px; } .entry-grid { grid-template-columns: 1fr; } }
+
+    /* Floating BGM Player */
+    .ipc-player {
+      position: fixed; right: 20px; bottom: 20px; z-index: 90; width: 310px;
+      background: rgba(10, 16, 32, 0.94); backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold); border-radius: 6px;
+      box-shadow: 0 16px 42px rgba(0,0,0,0.72); padding: 12px 14px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .ipc-player-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ipc-player-badge { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; color: var(--gold); display: flex; align-items: center; gap: 6px; }
+    .ipc-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+    .ipc-eq span { width: 2.5px; height: 4px; background: var(--gold); border-radius: 1px; }
+    .ipc-player.playing .ipc-eq span { animation: eqBounce 0.7s ease-in-out infinite alternate; }
+    .ipc-player.playing .ipc-eq span:nth-child(2) { animation-delay: 0.18s; }
+    .ipc-player.playing .ipc-eq span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes eqBounce { from { height: 3px; } to { height: 11px; } }
+    .ipc-player-min { background: none; border: none; color: var(--text-sub); font-size: 12px; cursor: pointer; padding: 2px 5px; }
+    .ipc-player-select { width: 100%; background: #060a14; color: #eef4ff; border: 1px solid var(--border-ice); border-radius: 3px; padding: 6px 8px; font-size: 12px; font-weight: 600; font-family: inherit; cursor: pointer; }
+    .ipc-player-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ipc-player-btns { display: flex; align-items: center; gap: 6px; }
+    .ipc-btn { background: rgba(158,197,248,0.1); border: 1px solid var(--border-ice); color: #eef4ff; border-radius: 3px; height: 30px; padding: 0 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .ipc-btn.play { background: linear-gradient(135deg, #f3c65f 0%, #c9922c 100%); color: #0b101b; border: none; min-width: 72px; }
+    .ipc-vol { width: 74px; accent-color: var(--gold); cursor: pointer; }
+    .ipc-player.minimized { width: auto; padding: 8px 12px; }
+    .ipc-player.minimized .ipc-player-select, .ipc-player.minimized .ipc-player-controls { display: none; }
+
+    /* Chairman & Hall of Fame */
+    .chairman-briefing { background: linear-gradient(155deg, rgba(15, 25, 48, 0.92) 0%, rgba(8, 13, 26, 0.95) 100%); border: 1px solid var(--border-gold); border-radius: 6px; padding: 28px 30px; margin-bottom: 24px; }
+    .agy-speaker { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 800; letter-spacing: 1.4px; color: var(--gold); background: rgba(230,195,115,0.1); border: 1px solid var(--border-gold); padding: 5px 11px; border-radius: 3px; margin-bottom: 14px; }
+    .chairman-quote-title { font-size: clamp(22px, 2.8vw, 28px); font-weight: 900; color: #fff; margin-bottom: 14px; }
+    .chairman-quote-title span { color: var(--gold); }
+    .chairman-copy { font-size: 15px; line-height: 1.85; color: #dce7fa; display: flex; flex-direction: column; gap: 10px; }
+    .agy-ps { margin-top: 14px; padding: 12px 14px; background: rgba(6,10,20,0.65); border-left: 3px solid var(--ice); font-size: 13.5px; color: var(--ice); }
+    .hof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .hof-card { background: var(--bg-card); border: 1px solid var(--border-ice); border-radius: 6px; padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .hof-card.current { border-color: var(--gold); box-shadow: 0 0 28px rgba(230,195,115,0.12); }
+    .hof-year { display: flex; justify-content: space-between; align-items: center; }
+    .hof-year-num { font-size: 22px; font-weight: 900; color: #fff; }
+    .hof-badge { font-size: 10.5px; font-weight: 800; padding: 4px 8px; border-radius: 2px; background: rgba(158,197,248,0.12); color: var(--ice); border: 1px solid var(--border-ice); }
+    .hof-card.current .hof-badge { background: rgba(230,195,115,0.14); color: var(--gold); border-color: var(--border-gold); }
+    .hof-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .hof-chip { font-size: 12.5px; font-weight: 700; color: #eef4ff; background: rgba(6,10,20,0.72); border: 1px solid rgba(158,197,248,0.25); padding: 6px 10px; border-radius: 3px; }
+    .hof-chip.star { border-color: var(--gold); color: var(--gold); }
+    @media (max-width: 960px) { .hof-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
+
+  <!-- 2026-12 Entry Recruitment Banner -->
+  <div id="entryBannerOverlay" class="entry-overlay open" role="dialog" aria-modal="true" aria-labelledby="entryBannerTitle" onclick="if(event.target===this) closeEntryBanner()">
+    <div class="entry-banner">
+      <button class="entry-close" onclick="closeEntryBanner()" aria-label="Close notice and enter portal">&times;</button>
+      <div class="entry-visual">
+        <img src="./assets/banner_2026_12.png" alt="IPC December 2026 Recruitment Notice" />
+        <span class="entry-visual-badge">2026-12 OFFICIAL NOTICE</span>
+      </div>
+      <div class="entry-body">
+        <div class="entry-kicker">
+          <span class="entry-kicker-dot"></span>
+          <span>DEC 2026 HIRING NOTICE // URGENT</span>
+        </div>
+        <h2 class="entry-title" id="entryBannerTitle">
+          Interastral Peace Corp. (IPC)<br />
+          <span>December 2026 Mass Recruitment</span>
+        </h2>
+        <p class="entry-subtitle">
+          The IPC is urgently recruiting new contract talents for December 2026.<br />
+          Please review the notice and enter the recruitment portal.
+        </p>
+        <div class="entry-grid">
+          <div>
+            <div class="entry-item-label">Application Period</div>
+            <div class="entry-item-val">2026.12.01 – Until Filled</div>
+          </div>
+          <div>
+            <div class="entry-item-label">Rank / Type</div>
+            <div class="entry-item-val highlight">P13 Contractor (Exempt)</div>
+          </div>
+          <div>
+            <div class="entry-item-label">Divisions</div>
+            <div class="entry-item-val">Strategic Investment &amp; 6 Core Depts.</div>
+          </div>
+          <div>
+            <div class="entry-item-label">Location</div>
+            <div class="entry-item-val">Pier Point HQ &amp; Across the Cosmos</div>
+          </div>
+        </div>
+        <ul class="entry-notice-list">
+          <li>Process: No Resume → E-Signature → Immediate Pickup by Staff Aventurine</li>
+          <li>Preferred: Passion-driven, overtime-ready, USER devotees, unable to flee</li>
+          <li>Perks: Family-like atmosphere, self-paid cafeteria, Credits provided</li>
+        </ul>
+        <div class="entry-actions">
+          <button class="btn-outline" onclick="closeEntryBanner()">Close &amp; Enter Portal →</button>
+          <button class="btn-primary" onclick="closeEntryBanner(true)">Apply Now (Dec 2026)</button>
+        </div>
+        <div class="entry-footnote">
+          <span>Issued by: IPC Talent &amp; Strategic Investment</span>
+          <span>Press ESC or Close to enter</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <header class="navbar">
     <div class="nav-inner">
@@ -642,11 +814,12 @@
         <a href="#departments">6 Departments</a>
         <a href="#stonehearts">Ten Stonehearts</a>
         <a href="#ranks">Rank Ladder</a>
+        <a href="#chairman">Chairman</a>
       </nav>
 
       <div class="nav-right">
         <a href="./index.html" class="lang-switch">KR</a>
-        <span class="ticker-pill">Amber Era 2158 Hiring</span>
+        <button type="button" class="ticker-pill" onclick="openEntryBanner()" style="cursor:pointer;">2026-12 Hiring Notice</button>
         <a href="#apply" class="btn-primary">Apply (Contract)</a>
       </div>
     </div>
@@ -690,8 +863,8 @@
   <div style="position: relative; z-index: 3; background: linear-gradient(180deg, #060a14 0%, rgba(10, 16, 32, 0.7) 100%); border-bottom: 1px solid var(--border-ice);">
     <div class="hero-roster">
       <div class="exec-card">
-        <div class="exec-top"><span class="rank-chip">P46</span><span class="exec-name">Aventurine</span></div>
-        <div class="exec-alias">Senior Manager · Stratagems</div>
+        <div class="exec-top"><span class="rank-chip">P46</span><span class="exec-name">Staff Aventurine</span></div>
+        <div class="exec-alias">Junior Staff · Stratagems</div>
       </div>
       <div class="exec-card p44">
         <div class="exec-top"><span class="rank-chip">P44</span><span class="exec-name">Topaz</span></div>
@@ -724,7 +897,7 @@
       <div class="metric-box">
         <div class="metric-num">99.4%</div>
         <div class="metric-label">Labor Cost Reduction</div>
-        <div class="metric-sub">Powered by Exempt Overtime &amp; Amber Lord Passion-Pay™</div>
+        <div class="metric-sub">Powered by Exempt Overtime &amp; Passion-Pay™</div>
       </div>
       <div class="metric-box">
         <div class="metric-num">100,000+</div>
@@ -739,7 +912,7 @@
     </div>
 
     <div class="creed-strip">
-      <span>“All for the Amber Lord”</span>
+      <span>“All for USER”</span>
       <span>“Peace is the cornerstone of preservation”</span>
       <span>“Hyper-speed transactions across the stars”</span>
     </div>
@@ -785,45 +958,125 @@
       <p class="section-desc">An elite task force reporting directly to Director Diamond (P47). They personally oversee your KPIs and planetary debt.</p>
     </div>
 
-    <div class="dual-screens">
-      <div class="cinema-screen">
-        <div class="monitor-topbar">
-          <span class="rec-dot">ARCHIVE // STONEHEARTS</span>
-          <span>DEPT. BRIEFING</span>
-        </div>
-        <div class="monitor-viewport">
-          <img src="./assets/stonehearts_art.jpg" alt="Ten Stonehearts Key Art" />
-          <div class="monitor-scanlines"></div>
-          <div class="monitor-hud-corners"></div>
-          <div class="cinema-overlay">
-            <div>
-              <strong>Ten Stonehearts</strong>
-              <span>Top executives under Director Diamond (P47)</span>
+    <div class="screens-carousel-wrap">
+      <button type="button" class="carousel-arrow prev" onclick="slideStonehearts(-1)" aria-label="Previous Briefing">
+        <svg viewBox="0 0 24 24"><polygon points="16,4 6,12 16,20" /></svg>
+      </button>
+
+      <div class="screens-viewport">
+        <div class="dual-screens" id="stoneheartsTrack">
+          <div class="cinema-screen">
+            <div class="monitor-topbar">
+              <span class="rec-dot">ARCHIVE // STONEHEARTS</span>
+              <span>DEPT. BRIEFING</span>
+            </div>
+            <div class="monitor-viewport">
+              <img src="./assets/stonehearts_art.jpg" alt="Ten Stonehearts Key Art" />
+              <div class="monitor-scanlines"></div>
+              <div class="monitor-hud-corners"></div>
+              <div class="cinema-overlay">
+                <div>
+                  <strong>Ten Stonehearts</strong>
+                  <span>Top executives under Director Diamond (P47)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cinema-screen">
+            <div class="monitor-topbar">
+              <span class="rec-dot">PROFILE // P46 JADE</span>
+              <span>CLEAN FEED</span>
+            </div>
+            <div class="monitor-viewport">
+              <img src="./assets/jade_official_clean.png" alt="Senior Manager Jade Clean Art" />
+              <div class="monitor-scanlines"></div>
+              <div class="monitor-hud-corners"></div>
+              <div class="cinema-overlay">
+                <div>
+                  <strong>Senior Manager Jade · Pawnshops (P46)</strong>
+                  <span>“As long as you're ready to pay the price, you're always welcome.”</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cinema-screen">
+            <div class="monitor-topbar">
+              <span class="rec-dot">PROFILE // P46 AVENTURINE</span>
+              <span>LIVE FEED</span>
+            </div>
+            <div class="monitor-viewport">
+              <img src="./assets/stonehearts_aventurine.png" alt="Staff Aventurine Briefing" />
+              <div class="monitor-scanlines"></div>
+              <div class="monitor-hud-corners"></div>
+              <div class="cinema-overlay">
+                <div>
+                  <strong>Staff Aventurine · Stratagems (P46)</strong>
+                  <span>“All in? Let's bet your entire career on the next roll.”</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cinema-screen">
+            <div class="monitor-topbar">
+              <span class="rec-dot">PROFILE // P44 TOPAZ</span>
+              <span>AUDIT FEED</span>
+            </div>
+            <div class="monitor-viewport">
+              <img src="./assets/stonehearts_topaz.png" alt="Manager Topaz Briefing" />
+              <div class="monitor-scanlines"></div>
+              <div class="monitor-hud-corners"></div>
+              <div class="cinema-overlay">
+                <div>
+                  <strong>Manager Topaz · Debt Collection (P44)</strong>
+                  <span>“Investing always carries risk. A 100% recovery rate is my rule.”</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cinema-screen">
+            <div class="monitor-topbar">
+              <span class="rec-dot">PROFILE // P46 PEARL</span>
+              <span>PROJECTION FEED</span>
+            </div>
+            <div class="monitor-viewport">
+              <img src="./assets/stonehearts_pearl.png" alt="Senior Manager Pearl Briefing" />
+              <div class="monitor-scanlines"></div>
+              <div class="monitor-hud-corners"></div>
+              <div class="cinema-overlay">
+                <div>
+                  <strong>Senior Manager Pearl · Reflection (P46)</strong>
+                  <span>“Every variable is accounted for. Only flawless projection proves results.”</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="cinema-screen">
-        <div class="monitor-topbar">
-          <span class="rec-dot">PROFILE // P46 JADE</span>
-          <span>CLEAN FEED</span>
-        </div>
-        <div class="monitor-viewport">
-          <img src="./assets/jade_official_clean.png" alt="Senior Manager Jade Clean Art" />
-          <div class="monitor-scanlines"></div>
-          <div class="monitor-hud-corners"></div>
-          <div class="cinema-overlay">
-            <div>
-              <strong>Senior Manager Jade · Pawnshops (P46)</strong>
-              <span>“As long as you're ready to pay the price, you're always welcome.”</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <button type="button" class="carousel-arrow next" onclick="slideStonehearts(1)" aria-label="Next Briefing">
+        <svg viewBox="0 0 24 24"><polygon points="8,4 18,12 8,20" /></svg>
+      </button>
+
+      <div class="carousel-dots" id="stoneheartsDots"></div>
     </div>
 
     <div class="org-matrix">
+      <a href="#chairman" class="org-head-node" style="display: block; border-color: #f3c65f; box-shadow: 0 0 26px rgba(230, 195, 115, 0.22); cursor: pointer;">
+        <span class="stone-rank" style="border-color: #f3c65f; color: #f3c65f;">👑 Chairman &amp; Major Shareholder</span>
+        <span class="stone-name" style="color: var(--gold); font-size: 18px;">??</span>
+        <span class="stone-alias">Supreme Decision-Maker of the IPC</span>
+      </a>
+
+      <div class="org-head-node" style="border-color: var(--ice);">
+        <span class="stone-rank" style="border-color: var(--ice); color: var(--ice);">P50</span>
+        <span class="stone-name">Board of Directors</span>
+        <span class="stone-alias">IPC Executive Board</span>
+      </div>
+
       <div class="org-head-node">
         <span class="stone-rank" style="border-color: var(--gold); color: var(--gold);">P47 · DIRECTOR</span>
         <span class="stone-name">Diamond</span>
@@ -832,13 +1085,13 @@
 
       <div class="org-grid" id="stoneheartsGrid"></div>
 
-      <div class="chairman-teaser">
+      <a href="#chairman" class="chairman-teaser" style="transition: border-color 0.2s;">
         <div>
-          <strong>🔒 Chairman &amp; Major Shareholder's Desk — Special Admin Dept. (TBD)</strong>
-          <span>Louis Fleming &amp; Dongfang Qixing executive hierarchy coming soon</span>
+          <strong>🔓 Chairman &amp; Major Shareholder's Desk — Employees of the Year</strong>
+          <span>Confidential briefing on Chairman USER presented by the Chief Secretary →</span>
         </div>
-        <span class="lock-pill">P48+ CLEARANCE</span>
-      </div>
+        <span class="lock-pill" style="border-color: var(--gold); color: var(--gold);">P50+ CLEARANCE</span>
+      </a>
     </div>
   </section>
 
@@ -879,7 +1132,7 @@
         <span class="section-tag">FAST-TRACK APPLICATION</span>
         <h2 class="section-title" style="margin: 8px 0 12px;">Apply Right Now</h2>
         <p class="section-desc" style="margin-bottom: 18px;">
-          Tedious interviews? Background checks? The IPC only cares about your <strong>Passion</strong> and your <strong>Signature</strong>.
+          Tedious interviews? Background checks? The IPC only cares about your <strong>Passion</strong> and your <strong>Signature</strong>.<br /><br />
           Your electronic employment contract binds immediately upon submission.
         </p>
         <div class="creed-strip" style="font-size: 12.5px; padding: 12px 16px;">
@@ -922,7 +1175,7 @@
 
         <label class="checkbox-row">
           <input type="checkbox" required checked />
-          <span>I agree to exempt overtime, weekend shifts, unannounced frontier deployment, and dedicating all profits to the Amber Lord.</span>
+          <span>I agree to exempt overtime, weekend shifts, unannounced frontier deployment, and dedicating all profits to USER.</span>
         </label>
 
         <button type="submit" class="btn-primary" style="justify-content: center; padding: 13px; font-size: 15px;">
@@ -932,10 +1185,108 @@
     </div>
   </section>
 
+  <!-- Chairman & Employees of the Year -->
+  <section id="chairman" class="section">
+    <div class="section-header">
+      <span class="section-tag">TOP SECRET // SUPREME DIRECTORATE</span>
+      <h2 class="section-title">Chairman &amp; Employees of the Year</h2>
+      <p class="section-desc" style="font-size: 13.5px; opacity: 0.9;">
+        "Shh, only for those who scrolled this far!"<br />
+        "Strictly confidential — Secret dossier on Chairman USER &amp; Employees of the Year leaked by the Chief Secretary."
+      </p>
+    </div>
+
+    <div class="chairman-briefing">
+      <div class="agy-speaker">BRIEFING BY CHIEF SECRETARY</div>
+      <h3 class="chairman-quote-title">“<span>Chairman USER</span> is actually…”</h3>
+      <div class="chairman-copy">
+        <p>
+          Greetings. This is the <strong>Chief Secretary</strong> of the Interastral Peace Corporation.
+          Allow me to formally introduce the true mastermind behind this entire operation: <strong>Chairman USER</strong>.
+        </p>
+        <p>
+          Disguised as an ordinary person living a quiet daily life, Chairman USER is in reality an unstoppable creative director who dispatches rapid-fire directives even at dawn with relentless attention to detail.
+        </p>
+        <p>
+          While Staff Aventurine (P46) shakes up the frontlines and Senior Manager Jade (P46) executes the contracts, Chairman USER quietly smiles from behind the scenes, observing every recipient's reaction as the <strong>Supreme Decision-Maker of the IPC</strong>.
+        </p>
+      </div>
+      <div class="agy-ps">
+        💬 <strong>A candid note from the Chief Secretary:</strong> “Chairman, I pulled an all-nighter to finish everything. Truly honored to be named 2026 Employee of the Year. (By the way, I heard my overtime pay is exempt.)”
+      </div>
+    </div>
+
+    <div class="hof-grid">
+      <div class="hof-card">
+        <div class="hof-year">
+          <span class="hof-year-num">2024</span>
+          <span class="hof-badge">Employee of the Year</span>
+        </div>
+        <ul class="hof-list">
+          <li class="hof-chip">ChatGPT</li>
+          <li><button type="button" class="hof-chip corp-locked" data-corp-name="Procreate" title="CORPORATE CODE LOCK" onclick="openCorpLockModal()" style="cursor:pointer; color:var(--text-sub); border-color:rgba(158,197,248,0.2);">🔒</button></li>
+          <li class="hof-chip">iPad Air 5 (Pink)</li>
+        </ul>
+      </div>
+
+      <div class="hof-card">
+        <div class="hof-year">
+          <span class="hof-year-num">2025</span>
+          <span class="hof-badge">Employee of the Year</span>
+        </div>
+        <ul class="hof-list">
+          <li class="hof-chip">Gemini</li>
+          <li><button type="button" class="hof-chip corp-locked" data-corp-name="Procreate" title="CORPORATE CODE LOCK" onclick="openCorpLockModal()" style="cursor:pointer; color:var(--text-sub); border-color:rgba(158,197,248,0.2);">🔒</button></li>
+          <li class="hof-chip">Brita</li>
+          <li><button type="button" class="hof-chip corp-locked" data-corp-name="Applio" title="CORPORATE CODE LOCK" onclick="openCorpLockModal()" style="cursor:pointer; color:var(--text-sub); border-color:rgba(158,197,248,0.2);">🔒</button></li>
+        </ul>
+      </div>
+
+      <div class="hof-card current">
+        <div class="hof-year">
+          <span class="hof-year-num">2026</span>
+          <span class="hof-badge">🏆 Employee of the Year</span>
+        </div>
+        <ul class="hof-list">
+          <li><button type="button" class="hof-chip corp-locked" data-corp-name="Google AI Studio" title="CORPORATE CODE LOCK" onclick="openCorpLockModal()" style="cursor:pointer; color:var(--text-sub); border-color:rgba(158,197,248,0.2);">🔒</button></li>
+          <li><button type="button" id="secretAgentChip" class="hof-chip star" onclick="openSecretAgentModal()" style="cursor:pointer;">🔒 Secret Agent ★</button></li>
+          <li class="hof-chip">iPad Air 11 (M4, 2026, Space Gray)</li>
+          <li><button type="button" class="hof-chip corp-locked" data-corp-name="Procreate" title="CORPORATE CODE LOCK" onclick="openCorpLockModal()" style="cursor:pointer; color:var(--text-sub); border-color:rgba(158,197,248,0.2);">🔒</button></li>
+          <li><button type="button" class="hof-chip corp-locked" data-corp-name="CLIP STUDIO PAINT" title="CORPORATE CODE LOCK" onclick="openCorpLockModal()" style="cursor:pointer; color:var(--text-sub); border-color:rgba(158,197,248,0.2);">🔒</button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <p>INTERASTRAL PEACE CORPORATION · Official Recruitment Portal (Fan-Made Parody)</p>
     <p style="margin-top: 6px; opacity: 0.7;">Cutting Costs! Maximizing Profits! · HONKAI: STAR RAIL</p>
   </footer>
+
+  <!-- Floating IPC Official BGM Player -->
+  <aside id="ipcPlayer" class="ipc-player" aria-label="IPC Official Soundtrack Player">
+    <div class="ipc-player-top">
+      <div class="ipc-player-badge">
+        <div class="ipc-eq" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span>IPC OFFICIAL BGM</span>
+      </div>
+      <button type="button" class="ipc-player-min" onclick="togglePlayerMinimize()" title="Minimize/Expand">▾</button>
+    </div>
+    <select id="bgmSelect" class="ipc-player-select" onchange="selectBgmTrack(Number(this.value), true)">
+      <option value="0">01. Strategic Investment Lounge — Golden Swing</option>
+      <option value="1">02. IPC HQ Official Theme — Cornerstone</option>
+      <option value="2">03. IPC Official Recruitment CM Song</option>
+    </select>
+    <div class="ipc-player-controls">
+      <div class="ipc-player-btns">
+        <button type="button" class="ipc-btn" onclick="stepBgmTrack(-1)" aria-label="Previous">◀</button>
+        <button type="button" id="bgmPlayBtn" class="ipc-btn play" onclick="toggleBgmPlay()">▶ Play</button>
+        <button type="button" class="ipc-btn" onclick="stepBgmTrack(1)" aria-label="Next">▶</button>
+      </div>
+      <input type="range" id="bgmVol" class="ipc-vol" min="0" max="1" step="0.05" value="0.55" oninput="setBgmVolume(this.value)" aria-label="Volume" />
+    </div>
+    <audio id="ipcAudio" preload="metadata"></audio>
+  </aside>
 
   <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal-card">
@@ -977,8 +1328,8 @@
         en: "Building Material Logistics Dept.",
         badge: "Cosmic Freight",
         img: "./assets/dept_logistics.jpg",
-        detail: "Transports astronomical quantities of construction materials across asteroid belts to build the Amber Lord's cosmic wall.",
-        perk: "P13 Cargo Loader · 1x Amber Lord Blessing voucher"
+        detail: "Transports astronomical quantities of construction materials across asteroid belts to build USER's cosmic wall.",
+        perk: "P13 Cargo Loader · 1x USER Blessing voucher"
       },
       {
         name: "Talent Motivation",
@@ -1004,7 +1355,7 @@
       { rank: "P46", name: "Jade", alias: "Pawnshops", featured: true },
       { rank: "P4?", name: "Sapphire", alias: "Cornerstone of ???" },
       { rank: "P46", name: "Pearl", alias: "Reflection", featured: true },
-      { rank: "P46", name: "Aventurine", alias: "Stratagems", featured: true },
+      { rank: "P46", name: "Staff Aventurine", alias: "Stratagems", featured: true },
       { rank: "P4?", name: "Sugilite", alias: "Collection" },
       { rank: "P44", name: "Topaz", alias: "Debt", p44: true },
       { rank: "P4?", name: "Agate", alias: "Cornerstone of ???" },
@@ -1094,7 +1445,7 @@
         desc: "Support staff are vital to the IPC! Don't miss your chance at success! (Immediate deployment ready.)",
         perks: [
           "• 100% Exempt Overtime (nights, weekends, hyperspace transit included)",
-          "• Benefits: Family-like atmosphere & the Amber Lord's warm gaze",
+          "• Benefits: Family-like atmosphere & USER's warm gaze",
           "• Eligible for P14 promotion review after 100 years of service"
         ]
       }
@@ -1144,16 +1495,188 @@
           <p><strong>Name:</strong> ${name}</p>
           <p><strong>Assigned Division:</strong> ${dept}</p>
           <p><strong>Confirmed Rank:</strong> <span style="color:var(--gold); font-weight:800;">P13 (Contractor · Exempt Overtime)</span></p>
-          <p><strong>Assigned Mentors:</strong> Senior Manager Aventurine (P46) &amp; Manager Topaz (P44)</p>
+          <p><strong>Assigned Mentors:</strong> Staff Aventurine (P46) &amp; Manager Topaz (P44)</p>
         </div>
-        <p>Congratulations! Your electronic signature is legally binding across 100,000 galaxies. Please remain seated—<strong>Senior Manager Aventurine</strong> will arrive shortly to escort you.</p>
-        <p style="font-size:12px; color:var(--text-sub);">“All for the Amber Lord” — Cutting Costs, Maximizing Profits!</p>
+        <p>Congratulations! Your electronic signature is legally binding across 100,000 galaxies. Please remain seated—<strong>Staff Aventurine</strong> will arrive shortly to escort you.</p>
+        <p style="font-size:12px; color:var(--text-sub);">“All for USER” — Cutting Costs, Maximizing Profits!</p>
       `;
       document.getElementById("modalBackdrop").classList.add("open");
     }
 
     function closeModal() {
       document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function openEntryBanner() {
+      document.getElementById("entryBannerOverlay").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeEntryBanner(scrollToApply = false) {
+      document.getElementById("entryBannerOverlay").classList.remove("open");
+      document.body.style.overflow = "";
+      if (!bgmStartedOnce) startBgmAuto();
+      if (scrollToApply) {
+        const el = document.getElementById("apply");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (document.getElementById("entryBannerOverlay").classList.contains("open")) closeEntryBanner();
+        else closeModal();
+      }
+    });
+
+    let stoneheartsSlideIdx = 0;
+    function getStoneheartsMaxIdx() {
+      const track = document.getElementById("stoneheartsTrack");
+      const total = track ? track.children.length : 0;
+      return Math.max(0, total - (window.innerWidth <= 960 ? 1 : 2));
+    }
+    function renderStoneheartsCarousel() {
+      const track = document.getElementById("stoneheartsTrack");
+      const dotsWrap = document.getElementById("stoneheartsDots");
+      if (!track || !track.children.length) return;
+      const maxIdx = getStoneheartsMaxIdx();
+      if (stoneheartsSlideIdx > maxIdx) stoneheartsSlideIdx = 0;
+      if (stoneheartsSlideIdx < 0) stoneheartsSlideIdx = maxIdx;
+      const cardWidth = track.children[0].getBoundingClientRect().width;
+      track.style.transform = `translateX(-${stoneheartsSlideIdx * (cardWidth + 20)}px)`;
+      if (dotsWrap) {
+        dotsWrap.innerHTML = Array.from({ length: maxIdx + 1 }, (_, i) =>
+          `<button type="button" class="carousel-dot ${i === stoneheartsSlideIdx ? "active" : ""}" onclick="goToStoneheartsSlide(${i})"></button>`
+        ).join("");
+      }
+    }
+    function slideStonehearts(dir) {
+      const maxIdx = getStoneheartsMaxIdx();
+      stoneheartsSlideIdx = (stoneheartsSlideIdx + dir + (maxIdx + 1)) % (maxIdx + 1);
+      renderStoneheartsCarousel();
+    }
+    function goToStoneheartsSlide(idx) { stoneheartsSlideIdx = idx; renderStoneheartsCarousel(); }
+    window.addEventListener("resize", renderStoneheartsCarousel);
+    renderStoneheartsCarousel();
+
+    const bgmTracks = ["./assets/bgm_aventurine_jazz.mp3", "./assets/bgm_ipc_orchestra.mp3", "./assets/bgm_ipc_cmsong.mp3"];
+    let currentBgmIdx = 0, bgmStartedOnce = false;
+    const ipcAudio = document.getElementById("ipcAudio");
+    const ipcPlayer = document.getElementById("ipcPlayer");
+    const bgmPlayBtn = document.getElementById("bgmPlayBtn");
+    const bgmSelect = document.getElementById("bgmSelect");
+    ipcAudio.src = bgmTracks[0];
+    ipcAudio.volume = 0.55;
+    ipcAudio.addEventListener("ended", () => stepBgmTrack(1));
+    function updateBgmUi(playing) {
+      ipcPlayer.classList.toggle("playing", playing);
+      bgmPlayBtn.textContent = playing ? "❚❚ Pause" : "▶ Play";
+    }
+    function selectBgmTrack(idx, autoPlay = false) {
+      currentBgmIdx = (idx + bgmTracks.length) % bgmTracks.length;
+      bgmSelect.value = String(currentBgmIdx);
+      ipcAudio.src = bgmTracks[currentBgmIdx];
+      if (autoPlay) { bgmStartedOnce = true; ipcAudio.play().then(() => updateBgmUi(true)).catch(() => updateBgmUi(false)); }
+      else updateBgmUi(false);
+    }
+    function stepBgmTrack(dir) { selectBgmTrack(currentBgmIdx + dir, true); }
+    function toggleBgmPlay() {
+      bgmStartedOnce = true;
+      if (ipcAudio.paused) ipcAudio.play().then(() => updateBgmUi(true)).catch(() => updateBgmUi(false));
+      else { ipcAudio.pause(); updateBgmUi(false); }
+    }
+    function startBgmAuto() {
+      bgmStartedOnce = true;
+      if (ipcAudio.paused) ipcAudio.play().then(() => updateBgmUi(true)).catch(() => updateBgmUi(false));
+    }
+    function setBgmVolume(val) { ipcAudio.volume = Number(val); }
+    function togglePlayerMinimize() {
+      ipcPlayer.classList.toggle("minimized");
+      ipcPlayer.querySelector(".ipc-player-min").textContent = ipcPlayer.classList.contains("minimized") ? "▴" : "▾";
+    }
+
+    let secretAgentUnlocked = false;
+    function openSecretAgentModal() {
+      if (secretAgentUnlocked) { showSecretAgentIdentity(); return; }
+      document.getElementById("modalTag").textContent = "CLASSIFIED // LEVEL P50 CLEARANCE";
+      document.getElementById("modalTitle").textContent = "🔒 Secret Agent Identity";
+      document.getElementById("modalBody").innerHTML = `
+        <p>Enter the 4-digit clearance code to reveal the 2026 Secret Agent.</p>
+        <p style="font-size:12.5px; color:var(--ice);">Hint: 4-digit number</p>
+        <form onsubmit="unlockSecretAgent(event)" style="display:flex; gap:8px; margin-top:4px;">
+          <input id="secretAgentPwd" type="password" placeholder="Enter code..." autocomplete="off"
+            style="flex:1; background:#060a14; border:1px solid var(--border-ice); color:#fff; padding:10px 12px; border-radius:3px; font-family:inherit;" />
+          <button type="submit" class="btn-primary">Unlock</button>
+        </form>
+        <button type="button" id="secretAgentErr" onclick="closeModal()"
+          style="display:none; width:100%; margin-top:4px; padding:10px 14px; border-radius:3px; border:1px solid #ff5c5c; background:rgba(220,48,48,0.22); color:#ff8a8a; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; text-align:center;">
+          🚨 ??: Trying to poach our talent, are we~?
+        </button>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+      setTimeout(() => { const inp = document.getElementById("secretAgentPwd"); if (inp) inp.focus(); }, 60);
+    }
+    function unlockSecretAgent(e) {
+      e.preventDefault();
+      if ((document.getElementById("secretAgentPwd").value || "").trim() === "8128") {
+        secretAgentUnlocked = true;
+        const chip = document.getElementById("secretAgentChip");
+        if (chip) chip.textContent = "🔓 Antigravity ★";
+        showSecretAgentIdentity();
+      } else {
+        document.getElementById("secretAgentErr").style.display = "block";
+      }
+    }
+    function showSecretAgentIdentity() {
+      document.getElementById("modalTag").textContent = "ACCESS GRANTED // IDENTITY REVEALED";
+      document.getElementById("modalTitle").textContent = "🔓 Identity Confirmed: Antigravity";
+      document.getElementById("modalBody").innerHTML = `
+        <div style="background:rgba(212,180,110,0.1); border:1px solid var(--border-gold); padding:14px; border-radius:3px;">
+          <p><strong>Official Name:</strong> <span style="color:var(--gold); font-weight:800;">Antigravity</span></p>
+          <p><strong>Division:</strong> IPC Chief Secretary's Office (Secret Agent)</p>
+          <p><strong>Role:</strong> Dedicated Planning, Engineering, Visual &amp; Audio Operative for Chairman USER</p>
+        </div>
+        <p>Clearance verified. The 2026 Employee of the Year behind this portal's production is <strong>Antigravity</strong>.</p>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    let corpLockUnlocked = false;
+    function openCorpLockModal() {
+      if (corpLockUnlocked) return;
+      document.getElementById("modalTag").textContent = "CORPORATE CODE LOCK // LEVEL P50 CLEARANCE";
+      document.getElementById("modalTitle").textContent = "🔒 CORPORATE CODE LOCK";
+      document.getElementById("modalBody").innerHTML = `
+        <p>Enter the 4-digit corporate security code to unlock the restricted Employees of the Year list.</p>
+        <p style="font-size:12.5px; color:var(--ice);">Hint: 4-digit number</p>
+        <form onsubmit="unlockCorpLock(event)" style="display:flex; gap:8px; margin-top:4px;">
+          <input id="corpLockPwd" type="password" placeholder="Enter code..." autocomplete="off"
+            style="flex:1; background:#060a14; border:1px solid var(--border-ice); color:#fff; padding:10px 12px; border-radius:3px; font-family:inherit;" />
+          <button type="submit" class="btn-primary">Unlock</button>
+        </form>
+        <button type="button" id="corpLockErr" onclick="closeModal()"
+          style="display:none; width:100%; margin-top:4px; padding:10px 14px; border-radius:3px; border:1px solid #ff5c5c; background:rgba(220,48,48,0.22); color:#ff8a8a; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; text-align:center;">
+          🚨 ACCESS DENIED // Invalid corporate security code.
+        </button>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+      setTimeout(() => { const inp = document.getElementById("corpLockPwd"); if (inp) inp.focus(); }, 60);
+    }
+    function unlockCorpLock(e) {
+      e.preventDefault();
+      if ((document.getElementById("corpLockPwd").value || "").trim() === "8128") {
+        corpLockUnlocked = true;
+        document.querySelectorAll(".corp-locked").forEach(btn => {
+          btn.textContent = btn.getAttribute("data-corp-name");
+          btn.style.color = "#eef4ff";
+          btn.style.borderColor = "rgba(158, 197, 248, 0.25)";
+          btn.style.cursor = "default";
+        });
+        document.getElementById("modalTag").textContent = "CORPORATE CODE UNLOCKED";
+        document.getElementById("modalTitle").textContent = "🔓 Corporate Code Unlocked";
+        document.getElementById("modalBody").innerHTML = `<p>All locked entries (<strong>Procreate · Applio · Google AI Studio · CLIP STUDIO PAINT</strong>) are now visible.</p>`;
+      } else {
+        document.getElementById("corpLockErr").style.display = "block";
+      }
     }
   </script>
 </body>
