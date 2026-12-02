@@ -412,6 +412,12 @@
       0%, 100% { opacity: 1; }
       50% { opacity: 0.35; }
     }
+    #departments .section-title {
+      font-size: 22px;
+    }
+    #departments .section-desc {
+      font-size: 12px;
+    }
     .monitor-viewport {
       position: relative;
       aspect-ratio: 16 / 9;
@@ -1550,6 +1556,12 @@
       font-size: 13px;
       line-height: 1.6;
     }
+    #departments .section-title {
+      font-size: 22px;
+    }
+    #departments .section-desc {
+      font-size: 12px;
+    }
     .monitor-viewport {
       max-height: 195px;
     }
@@ -1587,21 +1599,23 @@
       scroll-snap-align: start;
     }
     .channel-rack {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
       gap: 7px;
       padding-bottom: 4px;
     }
-    .channel-btn {
+    .channel-rack .channel-screen {
+      min-width: 0;
       width: 100%;
     }
     .channel-label {
       flex-direction: column;
       align-items: flex-start;
-      font-size: 11px;
+      font-size: 10.5px;
       line-height: 1.3;
       padding: 6px 6px;
       gap: 2px;
+      overflow: hidden;
     }
     .channel-label span {
       font-size: 9.5px;
@@ -1705,8 +1719,11 @@
       font-size: 18px;
       line-height: 1.35;
     }
-    .form-control, .form-input, .form-select {
+    .form-control, .form-input {
       font-size: 16px;
+    }
+    select.form-control, .form-select {
+      font-size: 13.5px;
     }
     .checkbox-row span {
       font-size: 11.5px;
@@ -1728,15 +1745,18 @@
     .chairman-copy {
       gap: 8px;
     }
+    #chairman .section-title {
+      font-size: 22px;
+    }
     .chairman-copy p {
-      font-size: 12.5px;
-      line-height: 1.62;
+      font-size: 13px;
+      line-height: 1.68;
     }
     .agy-ps {
       margin-top: 10px;
       padding: 10px 12px;
-      font-size: 11.5px;
-      line-height: 1.55;
+      font-size: 12px;
+      line-height: 1.6;
     }
     .hof-card {
       padding: 14px 14px;
@@ -1798,17 +1818,17 @@
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      margin: 0 0 8px;
-      font-size: 11px;
+      margin: 0 0 6px;
+      font-size: 8.5px;
       font-weight: 700;
       color: var(--ice);
-      opacity: 0.85;
-      letter-spacing: 0.4px;
+      opacity: 0.78;
+      letter-spacing: 0.15px;
     }
     .swipe-hint span {
-      background: rgba(158, 197, 248, 0.1);
-      border: 1px solid rgba(158, 197, 248, 0.25);
-      padding: 3px 9px;
+      background: rgba(158, 197, 248, 0.08);
+      border: 1px solid rgba(158, 197, 248, 0.22);
+      padding: 1.5px 6px;
       border-radius: 999px;
     }
 
@@ -2297,7 +2317,7 @@
       <h2 class="section-title">회장 소개 &amp; 올해의 우수사원</h2>
       <p class="section-desc" style="font-size: 12.5px; opacity: 0.9;">
         "쉿, 여기까지 내려오신 분께만!"<br />
-        "외부 발설 금지 — 수석 비서실이 몰래 전하는 USER 회장님과 역대 우수사원 비밀 파일입니다."
+        "외부 발설 금지 —<br />수석 비서실이 몰래 전하는 USER 회장님과 역대 우수사원 비밀 파일입니다."
       </p>
     </div>
 
