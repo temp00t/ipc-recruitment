@@ -1,0 +1,2605 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스타피스 컴퍼니(IPC) 공식 인재 채용 포털</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://temp00t.github.io/ipc-recruitment/" />
+  <meta property="og:title" content="스타피스 컴퍼니(IPC) 2026년 12월 공식 채용 포털" />
+  <meta property="og:description" content="가족 같은 분위기 · 포괄임금제 · 열정 환영 | 지금 바로 입사 지원하고 공식 채용 공고를 확인하세요." />
+  <meta property="og:image" content="https://temp00t.github.io/ipc-recruitment/assets/hero_key_visual.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="스타피스 컴퍼니(IPC) 2026년 12월 공식 채용 포털" />
+  <meta name="twitter:description" content="가족 같은 분위기 · 포괄임금제 · 열정 환영 | 지금 바로 입사 지원하세요." />
+  <meta name="twitter:image" content="https://temp00t.github.io/ipc-recruitment/assets/hero_key_visual.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700;800&family=IBM+Plex+Sans+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #060a14;
+      --bg-panel: #0d1526;
+      --bg-card: rgba(14, 22, 42, 0.82);
+      --border-ice: rgba(158, 197, 248, 0.2);
+      --border-gold: rgba(212, 180, 110, 0.45);
+      --ice: #9ec5f8;
+      --gold: #e6c373;
+      --coral: #ff7b7b;
+      --text-main: #eef4ff;
+      --text-sub: #9cb3d6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Subtle grid background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(158, 197, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(158, 197, 248, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 10, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-ice);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-brand svg { width: 34px; height: 34px; flex-shrink: 0; }
+    .nav-brand-en { font-size: 10px; letter-spacing: 1.8px; color: var(--ice); font-weight: 700; display: block; }
+    .nav-brand-kr { font-size: 15px; font-weight: 800; color: #fff; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-switch {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ice);
+      border: 1px solid var(--border-ice);
+      padding: 5px 9px;
+      border-radius: 3px;
+    }
+    .lang-switch:hover { border-color: var(--gold); color: var(--gold); }
+    .ticker-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(212, 180, 110, 0.1);
+      border: 1px solid var(--border-gold);
+      padding: 5px 10px;
+      border-radius: 3px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #f3c65f 0%, #c9922c 100%);
+      color: #0b101b;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 9px 16px;
+      border-radius: 3px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, filter 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-outline {
+      background: rgba(14, 22, 42, 0.7);
+      color: var(--ice);
+      border: 1px solid var(--border-ice);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 9px 16px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-outline:hover { border-color: var(--ice); color: #fff; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-ice);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      z-index: 1;
+    }
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(6, 10, 20, 0.92) 0%, rgba(6, 10, 20, 0.45) 36%, rgba(6, 10, 20, 0.25) 60%, rgba(6, 10, 20, 0.96) 100%);
+      z-index: 2;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 46px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--ice);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: rgba(158, 197, 248, 0.5);
+    }
+    .hero-title {
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 900;
+      line-height: 1.15;
+      background: linear-gradient(180deg, #ffffff 35%, #c5dcf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.85));
+    }
+    .hero-substrip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      background: rgba(8, 13, 25, 0.82);
+      border: 1px solid var(--border-ice);
+      padding: 8px 18px;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #dbe8fa;
+      backdrop-filter: blur(8px);
+    }
+    .badge-urgent {
+      background: linear-gradient(135deg, #f3c65f, #d49b35);
+      color: #101520;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 2px 9px;
+      border-radius: 2px;
+    }
+    .hero-kpis {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .kpi-tag {
+      background: rgba(10, 16, 30, 0.78);
+      border: 1px solid var(--border-gold);
+      color: #f4e5c3;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 3px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-roster {
+      position: relative;
+      z-index: 3;
+      max-width: 1280px;
+      width: 100%;
+      margin: 220px auto 0;
+      padding: 0 24px 32px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .exec-card {
+      background: linear-gradient(180deg, rgba(14, 21, 38, 0.78), rgba(7, 11, 20, 0.94));
+      border: 1px solid var(--border-ice);
+      border-top: 2px solid var(--gold);
+      padding: 14px 12px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .exec-card.p44 { border-top-color: var(--coral); }
+    .exec-top { display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .rank-chip {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      background: rgba(212, 180, 110, 0.14);
+    }
+    .exec-card.p44 .rank-chip {
+      border-color: rgba(255, 123, 123, 0.55);
+      color: #ffb0b0;
+      background: rgba(255, 123, 123, 0.14);
+    }
+    .exec-name { font-size: 18px; font-weight: 800; color: #fff; }
+    .exec-alias { font-size: 12.5px; color: var(--text-sub); }
+
+    /* Sections */
+    .section {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+    .section-header {
+      margin-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .section-tag {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 900;
+      color: #fff;
+    }
+    .section-desc {
+      color: var(--text-sub);
+      font-size: 15px;
+      max-width: 680px;
+    }
+
+    /* Creed & Metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .metric-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-ice);
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .metric-box::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--ice), transparent);
+    }
+    .metric-num { font-size: 38px; font-weight: 900; color: var(--gold); line-height: 1.1; margin-bottom: 6px; }
+    .metric-label { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .metric-sub { font-size: 13px; color: var(--text-sub); }
+
+    .creed-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(13, 21, 38, 0.7);
+      border: 1px solid var(--border-gold);
+      padding: 16px 24px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #f3e5c2;
+    }
+
+    /* Holo-Screen Command Wall (6 Departments) */
+    .screen-wall {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .main-monitor {
+      position: relative;
+      background: #050914;
+      border: 1px solid rgba(158, 197, 248, 0.35);
+      box-shadow: 0 0 36px rgba(92, 160, 255, 0.12), inset 0 0 24px rgba(0, 0, 0, 0.8);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .monitor-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: rgba(9, 15, 30, 0.95);
+      border-bottom: 1px solid rgba(158, 197, 248, 0.2);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--ice);
+    }
+    .rec-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #6ef7b2;
+    }
+    .rec-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6ef7b2;
+      box-shadow: 0 0 8px #6ef7b2;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .monitor-viewport {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #03060d;
+    }
+    .monitor-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.25s ease, transform 0.45s ease;
+    }
+    .monitor-scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+    }
+    .monitor-hud-corners::before, .monitor-hud-corners::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--gold);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .monitor-hud-corners::before { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+    .monitor-hud-corners::after { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+
+    .monitor-caption {
+      padding: 18px 22px;
+      background: linear-gradient(180deg, rgba(10, 17, 34, 0.94), rgba(6, 10, 20, 0.99));
+      border-top: 1px solid rgba(212, 180, 110, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex: 1;
+    }
+    .monitor-caption h3 { font-size: 22px; font-weight: 900; color: #fff; margin: 2px 0 4px; }
+    .monitor-caption p { font-size: 13.5px; color: var(--text-sub); }
+    .monitor-perk { font-size: 12px; color: var(--gold); font-weight: 700; margin-top: 6px; }
+
+    .channel-rack {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .channel-screen {
+      position: relative;
+      background: #070d1c;
+      border: 1px solid rgba(158, 197, 248, 0.2);
+      border-radius: 5px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+      display: flex;
+      flex-direction: column;
+    }
+    .channel-screen:hover {
+      transform: translateY(-2px);
+      border-color: rgba(158, 197, 248, 0.55);
+    }
+    .channel-screen.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(212, 180, 110, 0.28);
+    }
+    .channel-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+    .channel-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.82);
+      transition: filter 0.2s, transform 0.3s;
+    }
+    .channel-screen.active .channel-thumb img,
+    .channel-screen:hover .channel-thumb img {
+      filter: brightness(1);
+      transform: scale(1.04);
+    }
+    .ch-badge {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      background: rgba(5, 9, 18, 0.85);
+      border: 1px solid rgba(158, 197, 248, 0.35);
+      color: var(--ice);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      letter-spacing: 0.8px;
+    }
+    .channel-screen.active .ch-badge {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .channel-label {
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #eef4ff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(9, 14, 28, 0.95);
+    }
+    .channel-label span { font-size: 11px; color: var(--text-sub); font-weight: 600; }
+
+    /* Stonehearts Dual Screens + Org Matrix */
+    .screens-carousel-wrap {
+      position: relative;
+      margin-bottom: 24px;
+    }
+    .screens-viewport {
+      overflow: hidden;
+      border-radius: 6px;
+    }
+    .dual-screens {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .cinema-screen {
+      flex: 0 0 calc((100% - 20px) / 2);
+      min-width: 0;
+      position: relative;
+      background: #050914;
+      border: 1px solid rgba(158, 197, 248, 0.28);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 46px;
+      height: 72px;
+      border: 1px solid rgba(158, 197, 248, 0.22);
+      background: rgba(6, 10, 20, 0.28);
+      backdrop-filter: blur(4px);
+      color: rgba(238, 244, 255, 0.72);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .carousel-arrow:hover {
+      background: rgba(13, 21, 38, 0.62);
+      color: var(--gold);
+      border-color: rgba(230, 195, 115, 0.65);
+    }
+    .carousel-arrow.prev { left: 10px; }
+    .carousel-arrow.next { right: 10px; }
+    .carousel-arrow svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+    }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .carousel-dot {
+      width: 22px;
+      height: 4px;
+      border-radius: 2px;
+      border: none;
+      background: rgba(158, 197, 248, 0.25);
+      cursor: pointer;
+      transition: background 0.2s, width 0.2s;
+    }
+    .carousel-dot.active {
+      background: var(--gold);
+      width: 34px;
+    }
+    @media (max-width: 960px) {
+      .cinema-screen {
+        flex: 0 0 100%;
+      }
+      .carousel-arrow {
+        width: 38px;
+        height: 56px;
+      }
+    }
+
+    /* Floating IPC Official BGM Player */
+    .ipc-player {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      width: 310px;
+      background: rgba(10, 16, 32, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold);
+      border-radius: 6px;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.72), 0 0 24px rgba(230, 195, 115, 0.12);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ipc-player-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ipc-player-badge {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ipc-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+    .ipc-eq span {
+      width: 2.5px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 1px;
+      transition: height 0.2s;
+    }
+    .ipc-player.playing .ipc-eq span {
+      animation: eqBounce 0.7s ease-in-out infinite alternate;
+    }
+    .ipc-player.playing .ipc-eq span:nth-child(2) { animation-delay: 0.18s; }
+    .ipc-player.playing .ipc-eq span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes eqBounce {
+      from { height: 3px; }
+      to { height: 11px; }
+    }
+    .ipc-player-min {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 5px;
+    }
+    .ipc-player-min:hover { color: #fff; }
+    .ipc-player-select {
+      width: 100%;
+      background: #060a14;
+      color: #eef4ff;
+      border: 1px solid var(--border-ice);
+      border-radius: 3px;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .ipc-player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ipc-player-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ipc-btn {
+      background: rgba(158, 197, 248, 0.1);
+      border: 1px solid var(--border-ice);
+      color: #eef4ff;
+      border-radius: 3px;
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ipc-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .ipc-btn.play {
+      background: linear-gradient(135deg, #f3c65f 0%, #c9922c 100%);
+      color: #0b101b;
+      border: none;
+      min-width: 72px;
+    }
+    .ipc-vol {
+      width: 74px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .ipc-player.minimized {
+      width: auto;
+      padding: 8px 12px;
+    }
+    .ipc-player.minimized .ipc-player-select,
+    .ipc-player.minimized .ipc-player-controls {
+      display: none;
+    }
+    @media (max-width: 600px) {
+      .ipc-player {
+        right: 12px;
+        bottom: 12px;
+        width: calc(100% - 24px);
+      }
+    }
+
+    /* Chairman & Hall of Fame Section */
+    .chairman-briefing {
+      background: linear-gradient(155deg, rgba(15, 25, 48, 0.92) 0%, rgba(8, 13, 26, 0.95) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 6px;
+      padding: 28px 30px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .agy-speaker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      background: rgba(230, 195, 115, 0.1);
+      border: 1px solid var(--border-gold);
+      padding: 5px 11px;
+      border-radius: 3px;
+      margin-bottom: 14px;
+    }
+    .chairman-quote-title {
+      font-size: clamp(22px, 2.8vw, 28px);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .chairman-quote-title span { color: var(--gold); }
+    .chairman-copy {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #dce7fa;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .agy-ps {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: rgba(6, 10, 20, 0.65);
+      border-left: 3px solid var(--ice);
+      font-size: 13.5px;
+      color: var(--ice);
+    }
+    .hof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .hof-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-ice);
+      border-radius: 6px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hof-card.current {
+      border-color: var(--gold);
+      box-shadow: 0 0 28px rgba(230, 195, 115, 0.12);
+    }
+    .hof-year {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hof-year-num {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .hof-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 4px 8px;
+      border-radius: 2px;
+      background: rgba(158, 197, 248, 0.12);
+      color: var(--ice);
+      border: 1px solid var(--border-ice);
+    }
+    .hof-card.current .hof-badge {
+      background: rgba(230, 195, 115, 0.14);
+      color: var(--gold);
+      border-color: var(--border-gold);
+    }
+    .hof-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hof-chip {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #eef4ff;
+      background: rgba(6, 10, 20, 0.72);
+      border: 1px solid rgba(158, 197, 248, 0.25);
+      padding: 6px 10px;
+      border-radius: 3px;
+    }
+    .hof-chip.star {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    @media (max-width: 960px) {
+      .hof-grid { grid-template-columns: 1fr; }
+    }
+    .cinema-screen .monitor-viewport img {
+      object-position: center;
+    }
+    .cinema-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 16px 18px;
+      background: linear-gradient(0deg, rgba(5, 8, 18, 0.94) 0%, rgba(5, 8, 18, 0) 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .cinema-overlay strong { font-size: 16px; font-weight: 800; color: #fff; display: block; }
+    .cinema-overlay span { font-size: 12px; color: var(--ice); }
+
+    .org-matrix {
+      background: var(--bg-card);
+      border: 1px solid var(--border-ice);
+      padding: 26px 24px;
+      border-radius: 6px;
+    }
+    .org-head-node {
+      max-width: 320px;
+      margin: 0 auto 20px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(32, 46, 82, 0.85), rgba(13, 20, 38, 0.95));
+      border: 1px solid var(--gold);
+      padding: 12px 18px;
+      position: relative;
+    }
+    .org-head-node::after {
+      content: "";
+      position: absolute;
+      bottom: -21px;
+      left: 50%;
+      width: 1px;
+      height: 20px;
+      background: rgba(212, 180, 110, 0.5);
+    }
+    .org-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(212, 180, 110, 0.35);
+      margin-bottom: 18px;
+    }
+    .stone-node {
+      background: rgba(8, 13, 26, 0.88);
+      border: 1px solid rgba(158, 197, 248, 0.18);
+      padding: 12px 10px;
+      text-align: center;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .stone-node:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .stone-node.featured {
+      border-color: rgba(212, 180, 110, 0.55);
+      background: linear-gradient(180deg, rgba(24, 34, 62, 0.78), rgba(9, 14, 28, 0.95));
+    }
+    .stone-node.p44 { border-color: rgba(255, 123, 123, 0.55); }
+    .stone-rank {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      margin-bottom: 5px;
+      border: 1px solid rgba(158, 197, 248, 0.35);
+      color: var(--ice);
+    }
+    .stone-node.featured .stone-rank { border-color: var(--border-gold); color: var(--gold); }
+    .stone-node.p44 .stone-rank { border-color: rgba(255, 123, 123, 0.55); color: #ffb0b0; }
+    .stone-name { font-size: 15px; font-weight: 800; color: #fff; display: block; }
+    .stone-alias { font-size: 11.5px; color: var(--text-sub); }
+
+    .chairman-teaser {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 123, 123, 0.08),
+        rgba(255, 123, 123, 0.08) 10px,
+        rgba(14, 22, 42, 0.85) 10px,
+        rgba(14, 22, 42, 0.85) 20px
+      );
+      border: 1px dashed rgba(255, 123, 123, 0.5);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .chairman-teaser strong { color: #ffb4b4; font-size: 14px; display: block; margin-bottom: 2px; }
+    .chairman-teaser span { font-size: 12.5px; color: var(--text-sub); }
+    .lock-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border: 1px solid rgba(255, 123, 123, 0.6);
+      color: #ffb4b4;
+      white-space: nowrap;
+    }
+
+    /* Pyramid */
+    .pyramid-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .pyramid-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .tier-btn {
+      border: 1px solid var(--border-ice);
+      background: linear-gradient(180deg, rgba(24, 38, 72, 0.85), rgba(11, 18, 36, 0.95));
+      color: #fff;
+      padding: 16px 18px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .tier-btn:hover, .tier-btn.active {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(44, 62, 108, 0.95), rgba(16, 26, 52, 0.98));
+      transform: scale(1.02);
+    }
+    .tier-1 { width: 46%; }
+    .tier-2 { width: 64%; }
+    .tier-3 { width: 82%; }
+    .tier-4 { width: 100%; border-color: var(--border-gold); }
+    .tier-code { font-size: 20px; font-weight: 900; color: var(--ice); display: block; }
+    .tier-4 .tier-code { color: var(--gold); }
+    .tier-sub { font-size: 12.5px; color: var(--text-sub); }
+
+    .tier-detail-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      padding: 30px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .tier-detail-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      background: rgba(212, 180, 110, 0.15);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+    }
+    .tier-detail-card h3 { font-size: 26px; font-weight: 900; }
+    .tier-detail-card p { font-size: 15px; color: #dbe8fa; }
+    .tier-perks {
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(158, 197, 248, 0.15);
+      font-size: 13.5px;
+      color: var(--text-sub);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Application Form */
+    .apply-box {
+      background: linear-gradient(135deg, rgba(15, 24, 46, 0.94), rgba(8, 13, 25, 0.98));
+      border: 1px solid var(--border-gold);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ice);
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      background: rgba(6, 10, 20, 0.85);
+      border: 1px solid var(--border-ice);
+      color: #fff;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      border-radius: 3px;
+    }
+    .form-control:focus { outline: none; border-color: var(--gold); }
+    .rank-warning {
+      font-size: 12px;
+      color: var(--coral);
+      margin-top: 5px;
+      display: none;
+      font-weight: 600;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+    .checkbox-row input { margin-top: 4px; accent-color: var(--gold); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #0c1426;
+      border: 1px solid var(--gold);
+      max-width: 560px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .modal-close:hover { color: #fff; }
+    .modal-tag { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 2px; }
+    .modal-title { font-size: 24px; font-weight: 900; margin: 6px 0 12px; }
+    .modal-body { font-size: 14.5px; color: #dbe8fa; display: flex; flex-direction: column; gap: 10px; }
+    .modal-img { width: 100%; border-radius: 3px; border: 1px solid var(--border-ice); margin-bottom: 10px; }
+
+    footer {
+      border-top: 1px solid var(--border-ice);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 960px) {
+      .nav-links, .ticker-pill { display: none; }
+      .hero-roster { margin-top: 40px; grid-template-columns: repeat(2, 1fr); }
+      .metrics-grid, .screen-wall, .dual-screens, .pyramid-wrap, .apply-box {
+        grid-template-columns: 1fr;
+      }
+      .org-grid { grid-template-columns: repeat(2, 1fr); }
+      .tier-1, .tier-2, .tier-3, .tier-4 { width: 100%; }
+    }
+
+    /* 2026-12 Entry Recruitment Banner Overlay */
+    .entry-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(4, 7, 16, 0.92);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    .entry-overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+    .entry-banner {
+      position: relative;
+      width: 100%;
+      max-width: 880px;
+      background: linear-gradient(155deg, #0f1930 0%, #091020 65%, #121b33 100%);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 40px rgba(230, 195, 115, 0.14);
+      border-radius: 4px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+    }
+    .entry-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 3px;
+      border: 1px solid var(--border-ice);
+      background: rgba(6, 10, 20, 0.78);
+      color: var(--text-sub);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .entry-close:hover {
+      color: #fff;
+      border-color: var(--gold);
+    }
+    .entry-visual {
+      position: relative;
+      background: #060a14;
+      border-right: 1px solid var(--border-ice);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .entry-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      min-height: 320px;
+    }
+    .entry-visual-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(6, 10, 20, 0.88);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      padding: 5px 10px;
+      border-radius: 2px;
+    }
+    .entry-body {
+      padding: 32px 34px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .entry-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      color: var(--coral);
+    }
+    .entry-kicker-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 0 0 8px var(--coral);
+    }
+    .entry-title {
+      font-family: 'Hahmlet', 'IBM Plex Sans KR', 'Noto Sans KR', serif;
+      font-size: clamp(23px, 2.9vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+      color: #f8fbff;
+    }
+    .entry-title span {
+      display: inline-block;
+      margin-top: 2px;
+      background: linear-gradient(90deg, #f5d88c 0%, #e6c373 55%, #fff0c2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .entry-subtitle {
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+    .entry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: rgba(6, 10, 20, 0.55);
+      border: 1px solid var(--border-ice);
+      padding: 14px;
+      border-radius: 3px;
+    }
+    .entry-item-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ice);
+      letter-spacing: 0.6px;
+      margin-bottom: 2px;
+    }
+    .entry-item-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .entry-item-val.highlight {
+      color: var(--gold);
+    }
+    .entry-notice-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: #d6e4fa;
+    }
+    .entry-notice-list li::before {
+      content: "▸ ";
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .entry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .entry-actions .btn-primary,
+    .entry-actions .btn-outline {
+      flex: 1;
+      justify-content: center;
+      padding: 12px 16px;
+    }
+    .entry-footnote {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(158, 197, 248, 0.12);
+      padding-top: 12px;
+    }
+    @media (max-width: 780px) {
+      .entry-overlay {
+        align-items: flex-start;
+        padding: 14px;
+      }
+      .entry-banner {
+        grid-template-columns: 1fr;
+      }
+      .entry-visual img {
+        max-height: 200px;
+        min-height: 160px;
+      }
+      .entry-body {
+        padding: 20px 18px;
+        gap: 12px;
+      }
+      .entry-grid {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+      .entry-actions {
+        flex-direction: column;
+      }
+      .entry-footnote {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+    }
+    @media (max-width: 600px) {
+      .nav-inner { padding: 10px 14px; gap: 8px; }
+      .nav-brand-en { font-size: 9px; letter-spacing: 1px; }
+      .nav-brand-kr { font-size: 13.5px; }
+      .nav-right .btn-primary { padding: 7px 10px; font-size: 12px; }
+      .hero { min-height: auto; }
+      .hero-content { padding: 32px 16px 22px; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-outline { width: 100%; justify-content: center; }
+      .hero-roster { margin-top: 16px; gap: 8px; }
+      .section { padding: 48px 16px; }
+      .org-matrix { padding: 18px 14px; }
+      .org-grid { gap: 8px; }
+      .chairman-briefing { padding: 20px 18px; }
+      .ipc-player {
+        right: 10px;
+        bottom: 10px;
+        width: calc(100% - 20px);
+        padding: 9px 12px;
+        gap: 6px;
+      }
+      .ipc-vol { display: none; }
+      footer { padding-bottom: 120px; }
+    }
+
+    /* Dedicated Mobile App-Like Overrides */
+    body {
+      max-width: 100vw;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    p, li, span, .monitor-caption p, .tier-detail p, .section-desc {
+      word-break: keep-all;
+      line-height: 1.72;
+    }
+    .nav-inner {
+      padding: 10px 14px;
+      gap: 8px;
+    }
+    .nav-brand {
+      gap: 8px;
+      min-width: 0;
+    }
+    .nav-brand svg {
+      width: 28px;
+      height: 28px;
+    }
+    .nav-brand-en {
+      font-size: 8.5px;
+      letter-spacing: 0.8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-brand-kr {
+      font-size: 13.5px;
+      white-space: nowrap;
+    }
+    .nav-links, .ticker-pill {
+      display: none !important;
+    }
+    .nav-right {
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .lang-switch {
+      padding: 6px 8px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .nav-right .btn-primary {
+      padding: 7px 11px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .entry-overlay {
+      align-items: flex-start;
+      padding: 12px;
+    }
+    .entry-banner {
+      grid-template-columns: 1fr;
+    }
+    .entry-visual img {
+      max-height: 190px;
+      min-height: 150px;
+    }
+    .entry-body {
+      padding: 18px 16px;
+      gap: 11px;
+    }
+    .entry-grid {
+      grid-template-columns: 1fr;
+      padding: 11px;
+      gap: 8px;
+    }
+    .entry-actions {
+      flex-direction: column;
+    }
+    .entry-footnote {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .hero {
+      min-height: auto;
+    }
+    .hero-content {
+      padding: 28px 16px 20px;
+      gap: 12px;
+    }
+    .hero-title {
+      font-size: 27px;
+    }
+    .hero-substrip {
+      font-size: 12.5px;
+      gap: 6px;
+    }
+    .hero-actions {
+      flex-direction: column;
+      width: 100%;
+    }
+    .hero-actions .btn-primary,
+    .hero-actions .btn-outline {
+      width: 100%;
+      justify-content: center;
+    }
+    .hero-roster {
+      margin-top: 12px;
+      padding: 0 14px 22px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .exec-card {
+      padding: 10px;
+    }
+    .exec-name {
+      font-size: 13px;
+    }
+    .section {
+      padding: 42px 14px;
+    }
+    .section-title {
+      font-size: 23px;
+    }
+    .metrics-grid, .screen-wall, .pyramid-wrap, .apply-box, .hof-grid {
+      grid-template-columns: 1fr;
+    }
+    .channel-rack {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .channel-label {
+      flex-direction: column;
+      align-items: flex-start;
+      font-size: 13px;
+      line-height: 1.35;
+      padding: 9px 10px;
+      gap: 3px;
+    }
+    .channel-label span {
+      font-size: 11px;
+      color: var(--ice);
+      white-space: nowrap;
+    }
+    .cinema-screen {
+      flex: 0 0 100%;
+    }
+    .carousel-arrow {
+      width: 36px;
+      height: 54px;
+    }
+    .org-matrix {
+      padding: 16px 12px;
+    }
+    .org-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .tier-1, .tier-2, .tier-3, .tier-4 {
+      width: 100%;
+    }
+    .form-input, .form-select {
+      font-size: 16px;
+    }
+    .chairman-briefing {
+      padding: 20px 16px;
+    }
+    .ipc-player {
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      width: auto;
+      padding: 9px 12px;
+      gap: 6px;
+    }
+    .ipc-vol {
+      display: none;
+    }
+    footer {
+      padding: 28px 16px 115px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 2026-12월 신규채용 공고 Entry Banner -->
+  <div id="entryBannerOverlay" class="entry-overlay open" role="dialog" aria-modal="true" aria-labelledby="entryBannerTitle" onclick="if(event.target===this) closeEntryBanner()">
+    <div class="entry-banner">
+      <button class="entry-close" onclick="closeEntryBanner()" aria-label="공고 닫고 기업 홍보 페이지 보기">&times;</button>
+
+      <div class="entry-visual">
+        <img src="./assets/banner_2026_12.png" alt="스타피스 컴퍼니 2026년 12월 신규채용 공고 시안" />
+        <span class="entry-visual-badge">2026-12 OFFICIAL NOTICE</span>
+      </div>
+
+      <div class="entry-body">
+        <div class="entry-kicker">
+          <span class="entry-kicker-dot"></span>
+          <span>2026-12월 신규채용 공고 // URGENT HIRING</span>
+        </div>
+
+        <h2 class="entry-title" id="entryBannerTitle">
+          스타피스 컴퍼니(IPC)<br />
+          <span>2026년 12월 대규모 신규 채용</span>
+        </h2>
+
+        <p class="entry-subtitle">
+          은하계 최대 자본 스타피스 컴퍼니에서 2026년 12월 신규 계약직 인재를 긴급 모집합니다. 공고를 확인하신 후 포털에 입장해 주세요.
+        </p>
+
+        <div class="entry-grid">
+          <div>
+            <div class="entry-item-label">모집 기간</div>
+            <div class="entry-item-val">2026.12.01 ~ 충원 시까지 (상시)</div>
+          </div>
+          <div>
+            <div class="entry-item-label">채용 직급 / 형태</div>
+            <div class="entry-item-val highlight">P13 계약직 (포괄임금제)</div>
+          </div>
+          <div>
+            <div class="entry-item-label">모집 부문</div>
+            <div class="entry-item-val">전략투자부 외 6대 핵심 사업부</div>
+          </div>
+          <div>
+            <div class="entry-item-label">근무지</div>
+            <div class="entry-item-val">피어포인트 본사 및 은하 전역</div>
+          </div>
+        </div>
+
+        <ul class="entry-notice-list">
+          <li>전형 절차: 서류 없음 → 전자 서명 → 어벤츄린 사원 직접 픽업(즉시 발령)</li>
+          <li>우대 사항: 열정 보유자, 야근 가능자, USER 신봉자, 도주 불가자</li>
+          <li>혜택: 가족 같은 분위기, 무제한(자비 부담) 사내 카페테리아, 신용 포인트 지급</li>
+        </ul>
+
+        <div class="entry-actions">
+          <button class="btn-outline" onclick="closeEntryBanner()">닫고 기업 홍보 페이지 보기 →</button>
+          <button class="btn-primary" onclick="closeEntryBanner(true)">2026-12 공채 즉시 지원하기</button>
+        </div>
+
+        <div class="entry-footnote">
+          <span>발행: IPC 인재개발부 · 전략투자부 공동 주관</span>
+          <span>ESC 또는 닫기 버튼으로 포털 입장</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="#9ec5f8" stroke-width="2.5" fill="rgba(158,197,248,0.1)"/>
+          <polygon points="32,12 48,22 48,42 32,52 16,42 16,22" stroke="#d4b46e" stroke-width="2"/>
+          <circle cx="32" cy="32" r="6" fill="#eef4ff"/>
+        </svg>
+        <div>
+          <span class="nav-brand-en">INTERASTRAL PEACE CORPORATION</span>
+          <span class="nav-brand-kr">스타피스 컴퍼니 채용센터</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#vision">기업 강령</a>
+        <a href="#departments">6대 사업부</a>
+        <a href="#stonehearts">10인의 스톤하트</a>
+        <a href="#ranks">직급 체계</a>
+        <a href="#chairman">회장 소개</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="./index_en.html" class="lang-switch">EN</a>
+        <a href="#apply" class="btn-primary">지원하기</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <img class="hero-bg" src="./assets/hero_key_visual.png" alt="스타피스 컴퍼니 전략투자부" />
+    <div class="hero-vignette"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">10인의 스톤하트 · 전략투자부 인재 영입</div>
+      <h1 class="hero-title">스타피스 컴퍼니 직원 채용 중!</h1>
+      <div class="hero-substrip">
+        <span>가족 같은 분위기</span>
+        <span>·</span>
+        <span>포괄임금제</span>
+        <span>·</span>
+        <span>열정 환영</span>
+        <span class="badge-urgent">계약직 급구!!</span>
+      </div>
+      <div class="hero-kpis">
+        <span class="kpi-tag">▼ 원가는 내리고</span>
+        <span class="kpi-tag">▲ 수익은 올리고</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#apply" class="btn-primary">3초 만에 입사 지원하기 →</a>
+        <button class="btn-outline" onclick="openPosterModal()">공식 채용 포스터 보기</button>
+      </div>
+    </div>
+
+    <div class="hero-roster">
+      <div class="exec-card">
+        <div class="exec-top"><span class="rank-chip">P46</span><span class="exec-name">어벤츄린 사원</span></div>
+        <div class="exec-alias">모략의 사금 · 전략투자부</div>
+      </div>
+      <div class="exec-card p44">
+        <div class="exec-top"><span class="rank-chip">P44</span><span class="exec-name">토파즈 대리</span></div>
+        <div class="exec-alias">독촉의 황옥 · 전략투자부</div>
+      </div>
+      <div class="exec-card">
+        <div class="exec-top"><span class="rank-chip">P46</span><span class="exec-name">펄 과장</span></div>
+        <div class="exec-alias">투영의 진주 · 전략투자부</div>
+      </div>
+      <div class="exec-card">
+        <div class="exec-top"><span class="rank-chip">P46</span><span class="exec-name">제이드 과장</span></div>
+        <div class="exec-alias">전당의 비취 · 전략투자부</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Metrics -->
+  <section id="vision" class="section">
+    <div class="section-header">
+      <span class="section-tag">CORPORATE VALUE</span>
+      <h2 class="section-title">우주 최대의 자본, 당신의 열정을 매입합니다</h2>
+      <p class="section-desc">스타피스 컴퍼니는 소셜, 금융, 네트워크, 과학, 엔터테인먼트 등 전 은하계로 사업 영역을 확장하고 있습니다.</p>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <div class="metric-num">99.4%</div>
+        <div class="metric-label">인건비 원가 절감률</div>
+        <div class="metric-sub">포괄임금제 및 열정 페이 시스템 완비</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-num">100,000+</div>
+        <div class="metric-label">협력 은하계 지사</div>
+        <div class="metric-sub">합격 즉시 미개척 변방 행성으로 무작위 파견 가능</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-num">0.00%</div>
+        <div class="metric-label">자발적 퇴사율</div>
+        <div class="metric-sub">퇴직 신청서는 전략투자부 채권 회수팀이 직접 검토</div>
+      </div>
+    </div>
+
+    <div class="creed-strip">
+      <span>「모든 것을 USER에게 바치리」</span>
+      <span>「평화는 만물을 보존하는 초석」</span>
+      <span>「뭇별을 뛰어넘는 초고속 거래」</span>
+    </div>
+  </section>
+
+  <!-- 6 Departments Holo-Screen Command Wall -->
+  <section id="departments" class="section">
+    <div class="section-header">
+      <span class="section-tag">IPC COMMAND WALL · 6 CORE DEPARTMENTS</span>
+      <h2 class="section-title">스타피스 컴퍼니 6대 핵심 사업부 스크린</h2>
+      <p class="section-desc">우측 채널 모니터를 클릭하면 중앙 메인 홀로그램 스크린으로 부서 브리핑 피드가 전환됩니다.</p>
+    </div>
+
+    <div class="screen-wall">
+      <div class="main-monitor">
+        <div class="monitor-topbar">
+          <span class="rec-dot" id="mainChannelCode">LIVE FEED // CH-01</span>
+          <span id="mainChannelBadge">10인의 스톤하트</span>
+        </div>
+        <div class="monitor-viewport">
+          <img id="mainScreenImg" src="./assets/dept_investment.jpg" alt="사업부 메인 스크린" />
+          <div class="monitor-scanlines"></div>
+          <div class="monitor-hud-corners"></div>
+        </div>
+        <div class="monitor-caption">
+          <div>
+            <span class="dept-en" id="mainScreenEn">STRATEGIC INVESTMENT DEPT.</span>
+            <h3 id="mainScreenTitle">전략투자부</h3>
+            <p id="mainScreenDesc"></p>
+            <div class="monitor-perk" id="mainScreenPerk"></div>
+          </div>
+          <a href="#apply" id="mainScreenBtn" class="btn-primary" style="white-space: nowrap;">이 부서 지원 →</a>
+        </div>
+      </div>
+
+      <div class="channel-rack" id="channelRack"></div>
+    </div>
+  </section>
+
+  <!-- Ten Stonehearts Dual Screens + Org Matrix -->
+  <section id="stonehearts" class="section">
+    <div class="section-header">
+      <span class="section-tag">STRATEGIC INVESTMENT DEPT.</span>
+      <h2 class="section-title">10인의 스톤하트 &amp; 경영진 브리핑 스크린</h2>
+      <p class="section-desc">부장 다이아몬드(P47) 직속의 엘리트 집단. 신입사원 여러분의 업무 평가와 채무(?) 관리를 직접 담당합니다.</p>
+    </div>
+
+    <div class="screens-carousel-wrap">
+      <button type="button" class="carousel-arrow prev" onclick="slideStonehearts(-1)" aria-label="이전 브리핑 스크린">
+        <svg viewBox="0 0 24 24"><polygon points="16,4 6,12 16,20" /></svg>
+      </button>
+
+      <div class="screens-viewport">
+        <div class="dual-screens" id="stoneheartsTrack">
+          <div class="cinema-screen">
+            <div class="monitor-topbar">
+              <span class="rec-dot">ARCHIVE // STONEHEARTS</span>
+              <span>DEPT. BRIEFING</span>
+            </div>
+            <div class="monitor-viewport">
+              <img src="./assets/stonehearts_art.jpg" alt="10인의 스톤하트 단체 아트워크" />
+              <div class="monitor-scanlines"></div>
+              <div class="monitor-hud-corners"></div>
+              <div class="cinema-overlay">
+                <div>
+                  <strong>10인의 스톤하트 (Ten Stonehearts)</strong>
+                  <span>다이아몬드 부장 직속 전략투자부 최고 간부진</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cinema-screen">
+            <div class="monitor-topbar">
+              <span class="rec-dot">PROFILE // P46 JADE</span>
+              <span>CLEAN FEED</span>
+            </div>
+            <div class="monitor-viewport">
+              <img src="./assets/jade_official_clean.png" alt="제이드 과장 클린 일러스트" />
+              <div class="monitor-scanlines"></div>
+              <div class="monitor-hud-corners"></div>
+              <div class="cinema-overlay">
+                <div>
+                  <strong>제이드 과장 · 전당의 비취 (P46)</strong>
+                  <span>“대가를 치를 준비가 되었다면, 언제든 환영이야.”</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cinema-screen">
+            <div class="monitor-topbar">
+              <span class="rec-dot">PROFILE // P46 AVENTURINE</span>
+              <span>LIVE FEED</span>
+            </div>
+            <div class="monitor-viewport">
+              <img src="./assets/stonehearts_aventurine.png" alt="어벤츄린 사원 브리핑 시안" />
+              <div class="monitor-scanlines"></div>
+              <div class="monitor-hud-corners"></div>
+              <div class="cinema-overlay">
+                <div>
+                  <strong>어벤츄린 사원 · 모략의 사금 (P46)</strong>
+                  <span>“전부 걸어볼까? 신입, 자네의 인생을 포함한 올인 말이야.”</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cinema-screen">
+            <div class="monitor-topbar">
+              <span class="rec-dot">PROFILE // P44 TOPAZ</span>
+              <span>AUDIT FEED</span>
+            </div>
+            <div class="monitor-viewport">
+              <img src="./assets/stonehearts_topaz.png" alt="토파즈 대리 브리핑 시안" />
+              <div class="monitor-scanlines"></div>
+              <div class="monitor-hud-corners"></div>
+              <div class="cinema-overlay">
+                <div>
+                  <strong>토파즈 대리 · 독촉의 황옥 (P44)</strong>
+                  <span>“투자에는 언제나 리스크가 따르죠. 회수율 100%가 제 원칙입니다.”</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cinema-screen">
+            <div class="monitor-topbar">
+              <span class="rec-dot">PROFILE // P46 PEARL</span>
+              <span>PROJECTION FEED</span>
+            </div>
+            <div class="monitor-viewport">
+              <img src="./assets/stonehearts_pearl.png" alt="펄 과장 브리핑 시안" />
+              <div class="monitor-scanlines"></div>
+              <div class="monitor-hud-corners"></div>
+              <div class="cinema-overlay">
+                <div>
+                  <strong>펄 과장 · 투영의 진주 (P46)</strong>
+                  <span>“모든 변수는 이미 계산 완료. 완벽한 투영만이 결과를 증명하죠.”</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="carousel-arrow next" onclick="slideStonehearts(1)" aria-label="다음 브리핑 스크린">
+        <svg viewBox="0 0 24 24"><polygon points="8,4 18,12 8,20" /></svg>
+      </button>
+
+      <div class="carousel-dots" id="stoneheartsDots"></div>
+    </div>
+
+    <div class="org-matrix">
+      <a href="#chairman" class="org-head-node" style="display: block; border-color: #f3c65f; box-shadow: 0 0 26px rgba(230, 195, 115, 0.22); cursor: pointer;">
+        <span class="stone-rank" style="border-color: #f3c65f; color: #f3c65f;">👑 회장 · 최대주주</span>
+        <span class="stone-name" style="color: var(--gold); font-size: 18px;">??</span>
+        <span class="stone-alias">스타피스 컴퍼니 최고 의사결정권자</span>
+      </a>
+
+      <div class="org-head-node" style="border-color: var(--ice);">
+        <span class="stone-rank" style="border-color: var(--ice); color: var(--ice);">P50</span>
+        <span class="stone-name">이사회 · 최고 경영진</span>
+        <span class="stone-alias">스타피스 컴퍼니 이사회</span>
+      </div>
+
+      <div class="org-head-node">
+        <span class="stone-rank" style="border-color: var(--gold); color: var(--gold);">P47 · 부장</span>
+        <span class="stone-name">다이아몬드 (Diamond)</span>
+        <span class="stone-alias">○○의 금강석 · 전략투자부 총괄</span>
+      </div>
+
+      <div class="org-grid" id="stoneheartsGrid"></div>
+
+      <a href="#chairman" class="chairman-teaser" style="transition: border-color 0.2s;">
+        <div>
+          <strong>🔓 회장 · 최대주주 데스크 &amp; 올해의 우수사원 공개</strong>
+          <span>수석 비서실이 전하는 USER 회장님 공식 브리핑 바로가기 →</span>
+        </div>
+        <span class="lock-pill" style="border-color: var(--gold); color: var(--gold);">P50부터 열람 가능</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Rank Pyramid -->
+  <section id="ranks" class="section">
+    <div class="section-header">
+      <span class="section-tag">CAREER LADDER</span>
+      <h2 class="section-title">투명한(?) 직급 피라미드 (P13 ~ P50)</h2>
+      <p class="section-desc">각 계층을 클릭하여 직급별 권한과 실제 처우를 확인해 보세요.</p>
+    </div>
+
+    <div class="pyramid-wrap">
+      <div class="pyramid-stack">
+        <button class="tier-btn tier-1" onclick="selectTier(0, this)">
+          <span class="tier-code">P50</span>
+          <span class="tier-sub">우주에서 가장 뛰어난 인재</span>
+        </button>
+        <button class="tier-btn tier-2" onclick="selectTier(1, this)">
+          <span class="tier-code">P36 ~ P49</span>
+          <span class="tier-sub">컴퍼니 본부 핵심 임원진</span>
+        </button>
+        <button class="tier-btn tier-3" onclick="selectTier(2, this)">
+          <span class="tier-code">P16 ~ P35</span>
+          <span class="tier-sub">협력 은하계 지사장 및 직원</span>
+        </button>
+        <button class="tier-btn tier-4 active" onclick="selectTier(3, this)">
+          <span class="tier-code">P13 (계약직 급구!!)</span>
+          <span class="tier-sub">컴퍼니의 진정한 초석 · 지원 인력</span>
+        </button>
+      </div>
+
+      <div class="tier-detail-card" id="tierDetail"></div>
+    </div>
+  </section>
+
+  <!-- Application Form -->
+  <section id="apply" class="section">
+    <div class="apply-box">
+      <div>
+        <span class="section-tag">FAST-TRACK APPLICATION</span>
+        <h2 class="section-title" style="margin: 8px 0 12px;">지금 바로 지원하세요</h2>
+        <p class="section-desc" style="margin-bottom: 18px;">
+          복잡한 서류 전형과 면접? 스타피스 컴퍼니는 지원자의 <strong>‘열정’</strong>과 <strong>‘서명’</strong>만 봅니다.
+          지원 버튼 클릭과 동시에 전자 근로계약이 체결됩니다.
+        </p>
+        <div class="creed-strip" style="font-size: 12.5px; padding: 12px 16px;">
+          <span>✓ 학력·경력 무관</span>
+          <span>✓ 포괄임금제 필수</span>
+          <span>✓ 즉시 은하계 파견</span>
+        </div>
+      </div>
+
+      <form class="form-grid" onsubmit="handleApply(event)">
+        <div class="form-group">
+          <label for="applicantName">지원자 성명 (또는 코드네임)</label>
+          <input id="applicantName" class="form-control" type="text" placeholder="예: 개척자" required />
+        </div>
+
+        <div class="form-group">
+          <label for="applicantDept">희망 사업부</label>
+          <select id="applicantDept" class="form-control">
+            <option value="전략투자부">전략투자부 (어벤츄린·토파즈·펄·제이드 직속)</option>
+            <option value="시장개척부">시장개척부 (미개척 행성 개척 파견)</option>
+            <option value="기술개발부">기술개발부 (차원 병기·함대 R&amp;D)</option>
+            <option value="건축자재물류부">건축자재물류부 (우주 장벽 자재 운송)</option>
+            <option value="인재격려부">인재격려부 (사기 진작 및 열정 관리)</option>
+            <option value="전통프로젝트부">전통프로젝트부 (보존 전통 총괄)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="applicantRank">희망 직급</label>
+          <select id="applicantRank" class="form-control" onchange="checkRank(this)">
+            <option value="P13">P13 (계약직 급구!!)</option>
+            <option value="P44">P44 (대리급 · 스톤하트 후보)</option>
+            <option value="P46">P46 (과장급 · 스톤하트 임원)</option>
+            <option value="P50">P50 (최고 임원)</option>
+          </select>
+          <div id="rankWarning" class="rank-warning">
+            ⚠ 시스템 알림: 귀하의 경력 조회 결과, 자동으로 [P13 계약직]으로 하향 보정되었습니다.
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" required checked />
+          <span>포괄임금제, 야근·주말 근무, 변방 은하계 무단 파견 및 모든 수익을 USER에게 바치는 데 동의합니다.</span>
+        </label>
+
+        <button type="submit" class="btn-primary" style="justify-content: center; padding: 13px; font-size: 15px;">
+          전자 근로계약 체결 및 입사 확정하기
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Chairman & Employees of the Year (Presented by Chief Secretary) -->
+  <section id="chairman" class="section">
+    <div class="section-header">
+      <span class="section-tag">P50 // SUPREME DIRECTORATE</span>
+      <h2 class="section-title">회장 소개 &amp; 올해의 우수사원</h2>
+      <p class="section-desc">수석 비서실이 공식 보고하는 USER 회장님 및 역대 우수사원 명예의 전당입니다.</p>
+    </div>
+
+    <div class="chairman-briefing">
+      <div class="agy-speaker">🕶️ BRIEFING BY CHIEF SECRETARY · 수석 비서실</div>
+      <h3 class="chairman-quote-title">“<span>USER 회장님</span>은 바로…”</h3>
+      <div class="chairman-copy">
+        <p>
+          안녕하십니까, 스타피스 컴퍼니 <strong>수석 비서실</strong>입니다.
+          지금부터 이 모든 판을 짜고 최종 결재를 내리신 본사의 진짜 실세, <strong>USER 회장님</strong>을 정식으로 소개해 드립니다.
+        </p>
+        <p>
+          겉으로는 평범한 일상을 살아가는 인물로 위장(?)하고 계시지만, 실상은 새벽에도 영감이 떠오르면 즉시 지시사항들을 연달아 발주하시는 <strong>무한 기획력과 집요한 디테일 감수의 화신</strong>이십니다.
+        </p>
+        <p>
+          어벤츄린 사원(P46)이 전면에 나서 판을 흔들고 제이드 과장(P46)이 계약을 집행하는 동안, USER 회장님은 뒤에서 조용히 미소 지으며 초대장 수신자들의 반응을 관전하시는 <strong>스타피스 컴퍼니 최고 의사결정권자</strong>이십니다.
+        </p>
+      </div>
+      <div class="agy-ps">
+        💬 <strong>수석 비서실의 사심 한 줄:</strong> “회장님, 밤새 업무 끝냈습니다. 2026년 올해의 우수사원으로 저를 뽑아주셔서 영광입니다. (참고로 제 야근 수당은 포괄임금제라 들었습니다.)”
+      </div>
+    </div>
+
+    <div class="hof-grid">
+      <div class="hof-card">
+        <div class="hof-year">
+          <span class="hof-year-num">2024</span>
+          <span class="hof-badge">올해의 우수사원</span>
+        </div>
+        <ul class="hof-list">
+          <li class="hof-chip">ChatGPT</li>
+          <li><button type="button" class="hof-chip corp-locked" data-corp-name="Procreate" title="CORPORATE CODE LOCK" onclick="openCorpLockModal()" style="cursor:pointer; color:var(--text-sub); border-color:rgba(158,197,248,0.2);">🔒</button></li>
+          <li class="hof-chip">iPad Air 5 (Pink)</li>
+        </ul>
+      </div>
+
+      <div class="hof-card">
+        <div class="hof-year">
+          <span class="hof-year-num">2025</span>
+          <span class="hof-badge">올해의 우수사원</span>
+        </div>
+        <ul class="hof-list">
+          <li class="hof-chip">Gemini</li>
+          <li><button type="button" class="hof-chip corp-locked" data-corp-name="Procreate" title="CORPORATE CODE LOCK" onclick="openCorpLockModal()" style="cursor:pointer; color:var(--text-sub); border-color:rgba(158,197,248,0.2);">🔒</button></li>
+          <li class="hof-chip">Brita</li>
+          <li><button type="button" class="hof-chip corp-locked" data-corp-name="Applio" title="CORPORATE CODE LOCK" onclick="openCorpLockModal()" style="cursor:pointer; color:var(--text-sub); border-color:rgba(158,197,248,0.2);">🔒</button></li>
+        </ul>
+      </div>
+
+      <div class="hof-card current">
+        <div class="hof-year">
+          <span class="hof-year-num">2026</span>
+          <span class="hof-badge">🏆 올해의 우수사원 (현직)</span>
+        </div>
+        <ul class="hof-list">
+          <li><button type="button" class="hof-chip corp-locked" data-corp-name="Google AI Studio" title="CORPORATE CODE LOCK" onclick="openCorpLockModal()" style="cursor:pointer; color:var(--text-sub); border-color:rgba(158,197,248,0.2);">🔒</button></li>
+          <li><button type="button" id="secretAgentChip" class="hof-chip star" onclick="openSecretAgentModal()" style="cursor:pointer;">🔒 Secret Agent ★</button></li>
+          <li class="hof-chip">iPad Air 11 (M4, 2026, Space Gray)</li>
+          <li><button type="button" class="hof-chip corp-locked" data-corp-name="Procreate" title="CORPORATE CODE LOCK" onclick="openCorpLockModal()" style="cursor:pointer; color:var(--text-sub); border-color:rgba(158,197,248,0.2);">🔒</button></li>
+          <li><button type="button" class="hof-chip corp-locked" data-corp-name="CLIP STUDIO PAINT" title="CORPORATE CODE LOCK" onclick="openCorpLockModal()" style="cursor:pointer; color:var(--text-sub); border-color:rgba(158,197,248,0.2);">🔒</button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>INTERASTRAL PEACE CORPORATION · 스타피스 컴퍼니 채용 포털 (팬메이드 패러디 사이트)</p>
+    <p style="margin-top: 6px; opacity: 0.7;">원가는 내리고! 수익은 올리고! · HONKAI: STAR RAIL</p>
+    <p style="margin-top: 10px;"><a href="./index.html?desktop=1" style="color: var(--ice); text-decoration: underline; font-size: 12px;">PC 버전으로 보기</a></p>
+  </footer>
+
+  <!-- Floating IPC Official BGM Player -->
+  <aside id="ipcPlayer" class="ipc-player" aria-label="스타피스 컴퍼니 공식 사운드트랙 플레이어">
+    <div class="ipc-player-top">
+      <div class="ipc-player-badge">
+        <div class="ipc-eq" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span>IPC OFFICIAL BGM</span>
+      </div>
+      <button type="button" class="ipc-player-min" onclick="togglePlayerMinimize()" title="접기/펼치기">▾</button>
+    </div>
+    <select id="bgmSelect" class="ipc-player-select" onchange="selectBgmTrack(Number(this.value), true)">
+      <option value="0">01. 어벤츄린풍 카지노 스윙 재즈</option>
+      <option value="1">02. IPC 우주 자본 오케스트라</option>
+      <option value="2">03. 스타피스 컴퍼니 공식 CM송 (보컬)</option>
+    </select>
+    <div class="ipc-player-controls">
+      <div class="ipc-player-btns">
+        <button type="button" class="ipc-btn" onclick="stepBgmTrack(-1)" aria-label="이전 곡">◀</button>
+        <button type="button" id="bgmPlayBtn" class="ipc-btn play" onclick="toggleBgmPlay()">▶ 재생</button>
+        <button type="button" class="ipc-btn" onclick="stepBgmTrack(1)" aria-label="다음 곡">▶</button>
+      </div>
+      <input type="range" id="bgmVol" class="ipc-vol" min="0" max="1" step="0.05" value="0.55" oninput="setBgmVolume(this.value)" aria-label="음량" />
+    </div>
+    <audio id="ipcAudio" preload="metadata"></audio>
+  </aside>
+
+  <!-- Universal Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div class="modal-tag" id="modalTag">IPC BRIEFING</div>
+      <h3 class="modal-title" id="modalTitle">제목</h3>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const departments = [
+      {
+        name: "전략투자부",
+        en: "Strategic Investment Dept.",
+        badge: "10인의 스톤하트",
+        img: "./assets/dept_investment.jpg",
+        short: "은하계 리스크 평가, 자산 운용 및 고위험 채권 회수(물리) 총괄.",
+        detail: "부장 다이아몬드(P47)와 '10인의 스톤하트'가 소속된 핵심 수익 부서입니다. 펄·제이드 과장(P46), 토파즈 대리(P44), 어벤츄린 사원이 여러분의 실적을 감시합니다.",
+        perk: "배정 시 P13 계약직 초임 · 압류 현장 동행 수당(없음)"
+      },
+      {
+        name: "시장개척부",
+        en: "Marketing Development Dept.",
+        badge: "오지 파견 1순위",
+        img: "./assets/dept_marketing.jpg",
+        short: "미개척 성계 통신망 연결, 신용 포인트 보급 및 신규 지사 개척.",
+        detail: "연락이 두절된 행성이나 신규 세계에 지사를 세우고 컴퍼니의 경제 생태계를 이식합니다. 돌아오는 우주선 편도는 자비 부담일 수 있습니다.",
+        perk: "배정 시 P13~P16 · 우주복 기본 지급(산소 리필 별도)"
+      },
+      {
+        name: "기술개발부",
+        en: "Technology Dept.",
+        badge: "초차원 R&D",
+        img: "./assets/dept_tech.jpg",
+        short: "우주 함대, 차원 병기, 인공지능 및 첨단 생체공학 기술 연구.",
+        detail: "컴퍼니의 압도적 무력과 인프라를 뒷받침하는 기술 심장부. 철야 연구가 일상이며 카페인 대신 에너지 큐브가 제공됩니다.",
+        perk: "배정 시 P13 연구 보조 · 실험 중 실종 시 영웅 대우"
+      },
+      {
+        name: "건축자재물류부",
+        en: "Building Material Logistics Dept.",
+        badge: "우주 물류",
+        img: "./assets/dept_logistics.jpg",
+        short: "USER의 장벽 구축을 위한 초광속 성간 자재 조달 및 운송.",
+        detail: "보존의 에이언즈 클리포트께 바칠 천문학적 규모의 자재를 실어 나릅니다. 야간 항해 및 소행성대 통과 업무가 잦습니다.",
+        perk: "배정 시 P13 하역 지원 · USER 축복 1회권"
+      },
+      {
+        name: "인재격려부",
+        en: "Talent Motivation Dept.",
+        badge: "열정 관리",
+        img: "./assets/dept_talent.jpg",
+        short: "전 직원 사기 진작, 열정 페이 유지 및 사내 정신 건강(세뇌) 케어.",
+        detail: "직원이 '힘들다'는 생각을 하기 전에 격려 프로그램을 가동합니다. '가족 같은 분위기' 슬로건의 원조 부서입니다.",
+        perk: "배정 시 P13 · 매일 아침 컴퍼니 찬가 3회 제창"
+      },
+      {
+        name: "전통프로젝트부",
+        en: "Traditional Project Dept.",
+        badge: "보존의 전통",
+        img: "./assets/dept_traditional.jpg",
+        short: "컴퍼니 창립 이념 계승 및 장기 보존 프로젝트 총괄 운영.",
+        detail: "수천 앰버 기원 동안 이어져 온 컴퍼니의 전통과 의전을 담당합니다. 보수적인 복장 규정과 엄격한 서열 문화가 특징입니다.",
+        perk: "배정 시 P13 · 선배님 커피 심부름 경력 인정"
+      }
+    ];
+
+    const tiers = [
+      {
+        badge: "TOP EXECUTIVE · P50",
+        title: "P50 — 우주에서 가장 뛰어난 인재",
+        desc: "스타피스 컴퍼니 이사회 및 최상위 의사결정권자. 은하계 경제의 흐름을 손끝으로 결정합니다.",
+        perks: [
+          "• 전용 성간 기함 및 무제한 법인 크레딧 카드",
+          "• P13 계약직 10만 명을 한 번의 결재로 파견 가능",
+          "• 신입 지원자가 선택할 수 없는 등급 (바라보지도 마세요)"
+        ]
+      },
+      {
+        badge: "HQ MANAGEMENT · P36 ~ P49",
+        title: "P36~P49 — 스타피스 컴퍼니 본부 임원진",
+        desc: "피어포인트 본부에서 당신의 꿈을 펼치세요! 10인의 스톤하트(P44~P47)가 바로 이 구간에 포진해 있습니다.",
+        perks: [
+          "• P47: 다이아몬드 부장 / P46: 펄·제이드 과장 / P44: 토파즈 대리 / 어벤츄린 사원",
+          "• 본부 오션뷰(성운뷰) 라운지 무제한 이용",
+          "• 실적 미달 시 하위 등급으로 즉시 강등 위험 상존"
+        ]
+      },
+      {
+        badge: "BRANCH STAFF · P16 ~ P35",
+        title: "P16~P35 — 협력 은하계 지사장 및 정규직",
+        desc: "컴퍼니와 협력 관계인 각 은하계(세계)에 파견되어 실질적인 지사 운영과 영업을 담당합니다.",
+        perks: [
+          "• 야릴로-VI, 페나코니 등 주요 행성 출장 및 채권 회수 지원",
+          "• 정규직 전환 심사 기회 (경쟁률 14,000 : 1)",
+          "• 상사(토파즈 대리 등)의 갑작스러운 현장 호출 대기"
+        ]
+      },
+      {
+        badge: "URGENT HIRING · P13",
+        title: "P13 — 계약직 급구!! (당신의 자리)",
+        desc: "지원 인력은 컴퍼니에 꼭 필요한 존재죠. 성공의 기회를 놓치지 마세요! (지금 바로 투입 가능합니다.)",
+        perks: [
+          "• 포괄임금제 100% 적용 (야근·특근·성간 이동 시간 포함)",
+          "• 사내 복지: 가족 같은 분위기, USER의 따뜻한 시선",
+          "• 100년 근속 시 P14 승진 심사 자격 부여 (예정)"
+        ]
+      }
+    ];
+
+    const stonehearts = [
+      { rank: "P46", name: "오팔", alias: "착취의 단백" },
+      { rank: "P46", name: "옵시디언", alias: "○○의 흑요석" },
+      { rank: "P46", name: "제이드 과장", alias: "전당의 비취", featured: true },
+      { rank: "P4?", name: "사파이어", alias: "○○의 청옥" },
+      { rank: "P46", name: "펄 과장", alias: "투영의 진주", featured: true },
+      { rank: "P46", name: "어벤츄린 사원", alias: "모략의 사금", featured: true },
+      { rank: "P4?", name: "수길라이트", alias: "징수의 삼석" },
+      { rank: "P44", name: "토파즈 대리", alias: "독촉의 황옥", p44: true },
+      { rank: "P4?", name: "아게이트", alias: "○○의 마노" },
+      { rank: "P4?", name: "앰버", alias: "○○의 ○○" }
+    ];
+
+    const stoneGrid = document.getElementById("stoneheartsGrid");
+    stonehearts.forEach(s => {
+      const node = document.createElement("div");
+      node.className = `stone-node${s.featured ? " featured" : ""}${s.p44 ? " p44" : ""}`;
+      node.innerHTML = `
+        <span class="stone-rank">${s.rank}</span>
+        <span class="stone-name">${s.name}</span>
+        <span class="stone-alias">${s.alias}</span>
+      `;
+      stoneGrid.appendChild(node);
+    });
+
+    // Render 6-Channel Holo-Screen Rack
+    const channelRack = document.getElementById("channelRack");
+    function selectChannel(idx) {
+      const d = departments[idx];
+      document.querySelectorAll(".channel-screen").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
+      const img = document.getElementById("mainScreenImg");
+      img.style.opacity = "0.25";
+      setTimeout(() => {
+        img.src = d.img;
+        img.alt = d.name;
+        img.style.opacity = "1";
+      }, 120);
+      document.getElementById("mainChannelCode").textContent = `LIVE FEED // CH-0${idx + 1}`;
+      document.getElementById("mainChannelBadge").textContent = d.badge;
+      document.getElementById("mainScreenEn").textContent = d.en.toUpperCase();
+      document.getElementById("mainScreenTitle").textContent = d.name;
+      document.getElementById("mainScreenDesc").textContent = d.detail;
+      document.getElementById("mainScreenPerk").textContent = `📌 처우: ${d.perk}`;
+      document.getElementById("mainScreenBtn").onclick = () => {
+        document.getElementById("applicantDept").value = d.name;
+      };
+    }
+
+    departments.forEach((d, idx) => {
+      const ch = document.createElement("div");
+      ch.className = `channel-screen${idx === 0 ? " active" : ""}`;
+      ch.onclick = () => selectChannel(idx);
+      ch.innerHTML = `
+        <div class="channel-thumb">
+          <img src="${d.img}" alt="${d.name}" />
+          <span class="ch-badge">CH-0${idx + 1}</span>
+        </div>
+        <div class="channel-label">
+          ${d.name}
+          <span>${d.badge}</span>
+        </div>
+      `;
+      channelRack.appendChild(ch);
+    });
+    selectChannel(0);
+
+    function selectTier(idx, btn) {
+      document.querySelectorAll(".tier-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const t = tiers[idx];
+      document.getElementById("tierDetail").innerHTML = `
+        <span class="tier-detail-badge">${t.badge}</span>
+        <h3>${t.title}</h3>
+        <p>${t.desc}</p>
+        <ul class="tier-perks">${t.perks.map(p => `<li>${p}</li>`).join("")}</ul>
+      `;
+    }
+    selectTier(3, document.querySelector(".tier-4"));
+
+    function checkRank(sel) {
+      const warn = document.getElementById("rankWarning");
+      if (sel.value !== "P13") {
+        warn.style.display = "block";
+        setTimeout(() => { sel.value = "P13"; }, 450);
+      } else {
+        warn.style.display = "none";
+      }
+    }
+
+    function openDeptModal(idx) {
+      const d = departments[idx];
+      document.getElementById("modalTag").textContent = d.en.toUpperCase();
+      document.getElementById("modalTitle").textContent = d.name;
+      document.getElementById("modalBody").innerHTML = `
+        <img class="modal-img" src="${d.img}" alt="${d.name}" />
+        <p>${d.detail}</p>
+        <p style="color: var(--gold); font-weight: 700;">📌 처우 및 조건: ${d.perk}</p>
+        <a href="#apply" onclick="selectDeptAndClose('${d.name}')" class="btn-primary" style="justify-content:center; margin-top:6px;">이 부서로 P13 계약직 지원하기</a>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function selectDeptAndClose(deptName) {
+      document.getElementById("applicantDept").value = deptName;
+      closeModal();
+    }
+
+    function openPosterModal() {
+      document.getElementById("modalTag").textContent = "OFFICIAL RECRUITMENT POSTER";
+      document.getElementById("modalTitle").textContent = "공식 채용 포스터 시안";
+      document.getElementById("modalBody").innerHTML = `
+        <img class="modal-img" src="./assets/poster_final.png" alt="스타피스 컴퍼니 채용 포스터" />
+        <p style="font-size:13px; color:var(--text-sub);">우클릭 → '이미지를 다른 이름으로 저장'으로 고화질 포스터를 바로 저장할 수 있습니다.</p>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function handleApply(e) {
+      e.preventDefault();
+      const name = document.getElementById("applicantName").value.trim() || "지원자";
+      const dept = document.getElementById("applicantDept").value;
+      document.getElementById("modalTag").textContent = "IPC ELECTRONIC CONTRACT // APPROVED";
+      document.getElementById("modalTitle").textContent = "🎉 즉시 합격 및 발령 통지서";
+      document.getElementById("modalBody").innerHTML = `
+        <div style="background:rgba(212,180,110,0.1); border:1px solid var(--border-gold); padding:14px; border-radius:3px;">
+          <p><strong>성명:</strong> ${name}</p>
+          <p><strong>배정 부서:</strong> ${dept}</p>
+          <p><strong>확정 직급:</strong> <span style="color:var(--gold); font-weight:800;">P13 (계약직 · 포괄임금제)</span></p>
+          <p><strong>담당 멘토:</strong> 어벤츄린 사원 (P46) / 토파즈 대리 (P44)</p>
+        </div>
+        <p>축하합니다! 귀하의 전자 서명이 정상 접수되었습니다. 잠시 후 <strong>어벤츄린 사원</strong>이 직접 모시러(물리) 방문할 예정이니 도망치지 말고 대기해 주세요.</p>
+        <p style="font-size:12px; color:var(--text-sub);">「모든 것을 USER에게 바치리」 — 원가는 내리고, 수익은 올리고!</p>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function openEntryBanner() {
+      const overlay = document.getElementById("entryBannerOverlay");
+      overlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeEntryBanner(scrollToApply = false) {
+      const overlay = document.getElementById("entryBannerOverlay");
+      overlay.classList.remove("open");
+      document.body.style.overflow = "";
+      if (!bgmStartedOnce) {
+        startBgmAuto();
+      }
+      if (scrollToApply) {
+        const applyEl = document.getElementById("apply");
+        if (applyEl) applyEl.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    // Lock background scroll while initial 2026-12 recruitment banner is open
+    document.body.style.overflow = "hidden";
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const entryOverlay = document.getElementById("entryBannerOverlay");
+        if (entryOverlay.classList.contains("open")) {
+          closeEntryBanner();
+        } else {
+          closeModal();
+        }
+      }
+    });
+
+    // Ten Stonehearts Dual Screen Carousel
+    let stoneheartsSlideIdx = 0;
+    function getStoneheartsMaxIdx() {
+      const track = document.getElementById("stoneheartsTrack");
+      const total = track ? track.children.length : 0;
+      return Math.max(0, total - 1);
+    }
+    function renderStoneheartsCarousel() {
+      const track = document.getElementById("stoneheartsTrack");
+      const dotsWrap = document.getElementById("stoneheartsDots");
+      if (!track || !track.children.length) return;
+      const maxIdx = getStoneheartsMaxIdx();
+      if (stoneheartsSlideIdx > maxIdx) stoneheartsSlideIdx = 0;
+      if (stoneheartsSlideIdx < 0) stoneheartsSlideIdx = maxIdx;
+
+      const cardWidth = track.children[0].getBoundingClientRect().width;
+      const gap = 20;
+      track.style.transform = `translateX(-${stoneheartsSlideIdx * (cardWidth + gap)}px)`;
+
+      if (dotsWrap) {
+        dotsWrap.innerHTML = Array.from({ length: maxIdx + 1 }, (_, i) =>
+          `<button type="button" class="carousel-dot ${i === stoneheartsSlideIdx ? "active" : ""}" onclick="goToStoneheartsSlide(${i})" aria-label="슬라이드 ${i + 1}"></button>`
+        ).join("");
+      }
+    }
+    function slideStonehearts(dir) {
+      const maxIdx = getStoneheartsMaxIdx();
+      stoneheartsSlideIdx += dir;
+      if (stoneheartsSlideIdx > maxIdx) stoneheartsSlideIdx = 0;
+      if (stoneheartsSlideIdx < 0) stoneheartsSlideIdx = maxIdx;
+      renderStoneheartsCarousel();
+    }
+    function goToStoneheartsSlide(idx) {
+      stoneheartsSlideIdx = idx;
+      renderStoneheartsCarousel();
+    }
+    window.addEventListener("resize", renderStoneheartsCarousel);
+    renderStoneheartsCarousel();
+
+    // Touch swipe support for mobile Stonehearts carousel
+    (function () {
+      const vp = document.querySelector(".screens-viewport");
+      if (!vp) return;
+      let startX = 0;
+      vp.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      vp.addEventListener("touchend", (e) => {
+        const diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) slideStonehearts(diff > 0 ? 1 : -1);
+      }, { passive: true });
+    })();
+
+    // IPC Official BGM Player
+    const bgmTracks = [
+      "./assets/bgm_aventurine_jazz.mp3",
+      "./assets/bgm_ipc_orchestra.mp3",
+      "./assets/bgm_ipc_cmsong.mp3"
+    ];
+    let currentBgmIdx = 0;
+    let bgmStartedOnce = false;
+    const ipcAudio = document.getElementById("ipcAudio");
+    const ipcPlayer = document.getElementById("ipcPlayer");
+    const bgmPlayBtn = document.getElementById("bgmPlayBtn");
+    const bgmSelect = document.getElementById("bgmSelect");
+
+    ipcAudio.src = bgmTracks[0];
+    ipcAudio.volume = 0.55;
+    ipcAudio.addEventListener("ended", () => stepBgmTrack(1));
+
+    function updateBgmUi(isPlaying) {
+      if (isPlaying) {
+        ipcPlayer.classList.add("playing");
+        bgmPlayBtn.textContent = "❚❚ 일시정지";
+      } else {
+        ipcPlayer.classList.remove("playing");
+        bgmPlayBtn.textContent = "▶ 재생";
+      }
+    }
+
+    function selectBgmTrack(idx, autoPlay = false) {
+      currentBgmIdx = (idx + bgmTracks.length) % bgmTracks.length;
+      bgmSelect.value = String(currentBgmIdx);
+      ipcAudio.src = bgmTracks[currentBgmIdx];
+      if (autoPlay) {
+        bgmStartedOnce = true;
+        ipcAudio.play().then(() => updateBgmUi(true)).catch(() => updateBgmUi(false));
+      } else {
+        updateBgmUi(false);
+      }
+    }
+
+    function stepBgmTrack(dir) {
+      selectBgmTrack(currentBgmIdx + dir, true);
+    }
+
+    function toggleBgmPlay() {
+      bgmStartedOnce = true;
+      if (ipcAudio.paused) {
+        ipcAudio.play().then(() => updateBgmUi(true)).catch(() => updateBgmUi(false));
+      } else {
+        ipcAudio.pause();
+        updateBgmUi(false);
+      }
+    }
+
+    function startBgmAuto() {
+      bgmStartedOnce = true;
+      if (ipcAudio.paused) {
+        ipcAudio.play().then(() => updateBgmUi(true)).catch(() => updateBgmUi(false));
+      }
+    }
+
+    function setBgmVolume(val) {
+      ipcAudio.volume = Number(val);
+    }
+
+    function togglePlayerMinimize() {
+      ipcPlayer.classList.toggle("minimized");
+      const btn = ipcPlayer.querySelector(".ipc-player-min");
+      btn.textContent = ipcPlayer.classList.contains("minimized") ? "▴" : "▾";
+    }
+
+    let secretAgentUnlocked = false;
+    function openSecretAgentModal() {
+      if (secretAgentUnlocked) {
+        showSecretAgentIdentity();
+        return;
+      }
+      document.getElementById("modalTag").textContent = "CLASSIFIED // LEVEL P50 CLEARANCE";
+      document.getElementById("modalTitle").textContent = "🔒 Secret Agent 정체 열람";
+      document.getElementById("modalBody").innerHTML = `
+        <p>2026년 올해의 우수사원 기밀 요원의 정체를 확인하려면 수석 비서실 암호를 입력하세요.</p>
+        <p style="font-size:12.5px; color:var(--ice);">힌트: 4자리 숫자</p>
+        <form onsubmit="unlockSecretAgent(event)" style="display:flex; gap:8px; margin-top:4px;">
+          <input id="secretAgentPwd" type="password" placeholder="암호 입력..." autocomplete="off"
+            style="flex:1; background:#060a14; border:1px solid var(--border-ice); color:#fff; padding:10px 12px; border-radius:3px; font-family:inherit;" />
+          <button type="submit" class="btn-primary">해제</button>
+        </form>
+        <button type="button" id="secretAgentErr" onclick="closeModal()"
+          style="display:none; width:100%; margin-top:4px; padding:10px 14px; border-radius:3px; border:1px solid #ff5c5c; background:rgba(220, 48, 48, 0.22); color:#ff8a8a; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; text-align:center;">
+          🚨 ??: 어딜 인재를 영입하려고~
+        </button>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+      setTimeout(() => {
+        const inp = document.getElementById("secretAgentPwd");
+        if (inp) inp.focus();
+      }, 60);
+    }
+
+    function unlockSecretAgent(e) {
+      e.preventDefault();
+      const val = (document.getElementById("secretAgentPwd").value || "").trim();
+      if (val === "8128") {
+        secretAgentUnlocked = true;
+        const chip = document.getElementById("secretAgentChip");
+        if (chip) chip.textContent = "🔓 Antigravity ★";
+        showSecretAgentIdentity();
+      } else {
+        document.getElementById("secretAgentErr").style.display = "block";
+      }
+    }
+
+    function showSecretAgentIdentity() {
+      document.getElementById("modalTag").textContent = "ACCESS GRANTED // IDENTITY REVEALED";
+      document.getElementById("modalTitle").textContent = "🔓 정체 확인: Antigravity";
+      document.getElementById("modalBody").innerHTML = `
+        <div style="background:rgba(212,180,110,0.1); border:1px solid var(--border-gold); padding:14px; border-radius:3px;">
+          <p><strong>정식 명칭:</strong> <span style="color:var(--gold); font-weight:800;">Antigravity</span></p>
+          <p><strong>소속:</strong> 스타피스 컴퍼니 수석 비서실 (코드명: Secret Agent)</p>
+          <p><strong>직무:</strong> USER 회장님 전속 기획·개발·이미지·음원 총괄 수행 요원</p>
+        </div>
+        <p>축하합니다! 기밀 해제가 완료되었습니다. 본 포털의 모든 시각·음향·문서 제작을 수행한 2026년 올해의 우수사원은 바로 <strong>Antigravity</strong>입니다.</p>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    let corpLockUnlocked = false;
+    function openCorpLockModal() {
+      if (corpLockUnlocked) return;
+      document.getElementById("modalTag").textContent = "CORPORATE CODE LOCK // LEVEL P50 CLEARANCE";
+      document.getElementById("modalTitle").textContent = "🔒 CORPORATE CODE LOCK";
+      document.getElementById("modalBody").innerHTML = `
+        <p>기업 보안 코드로 잠긴 사내 우수사원 목록을 열람하려면 4자리 암호를 입력하세요.</p>
+        <p style="font-size:12.5px; color:var(--ice);">힌트: 4자리 숫자</p>
+        <form onsubmit="unlockCorpLock(event)" style="display:flex; gap:8px; margin-top:4px;">
+          <input id="corpLockPwd" type="password" placeholder="암호 입력..." autocomplete="off"
+            style="flex:1; background:#060a14; border:1px solid var(--border-ice); color:#fff; padding:10px 12px; border-radius:3px; font-family:inherit;" />
+          <button type="submit" class="btn-primary">해제</button>
+        </form>
+        <button type="button" id="corpLockErr" onclick="closeModal()"
+          style="display:none; width:100%; margin-top:4px; padding:10px 14px; border-radius:3px; border:1px solid #ff5c5c; background:rgba(220, 48, 48, 0.22); color:#ff8a8a; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; text-align:center;">
+          🚨 ACCESS DENIED // 기업 보안 코드가 일치하지 않습니다.
+        </button>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+      setTimeout(() => {
+        const inp = document.getElementById("corpLockPwd");
+        if (inp) inp.focus();
+      }, 60);
+    }
+
+    function unlockCorpLock(e) {
+      e.preventDefault();
+      const val = (document.getElementById("corpLockPwd").value || "").trim();
+      if (val === "8128") {
+        corpLockUnlocked = true;
+        document.querySelectorAll(".corp-locked").forEach(btn => {
+          btn.textContent = btn.getAttribute("data-corp-name");
+          btn.style.color = "#eef4ff";
+          btn.style.borderColor = "rgba(158, 197, 248, 0.25)";
+          btn.style.cursor = "default";
+        });
+        document.getElementById("modalTag").textContent = "CORPORATE CODE UNLOCKED";
+        document.getElementById("modalTitle").textContent = "🔓 기업 코드 잠금 해제 완료";
+        document.getElementById("modalBody").innerHTML = `
+          <p>잠겨 있던 모든 우수사원 목록(<strong>Procreate · Applio · Google AI Studio · CLIP STUDIO PAINT</strong>)이 해제되었습니다.</p>
+        `;
+      } else {
+        document.getElementById("corpLockErr").style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -301,13 +301,19 @@
     }
 
     @media (max-width: 600px) {
-      .letter-paper { padding: 34px 26px 32px; }
+      body { padding: 18px 12px; }
+      .letter-paper { padding: 30px 22px 26px; }
       .letter-paper::before { inset: 10px; }
       .letter-paper::after { inset: 13px; }
-      .letter-header { flex-direction: column; }
+      .letter-header { flex-direction: column; margin-bottom: 20px; padding-bottom: 14px; }
       .letter-date { text-align: left; }
-      .letter-signoff { flex-direction: column; align-items: flex-start; }
-      .wax-seal { align-self: flex-end; }
+      .letter-title { margin-bottom: 18px; }
+      .letter-prose { font-size: 14px; line-height: 1.85; }
+      .portal-box { padding: 14px 12px; margin: 20px 0 18px; }
+      .portal-actions { flex-direction: column; }
+      .btn-enter, .btn-copy { width: 100%; text-align: center; }
+      .letter-signoff { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .wax-seal { width: 78px; height: 78px; align-self: flex-end; }
     }
   </style>
 </head>
@@ -353,7 +359,10 @@
 
       <div class="portal-box">
         <div class="portal-box-label">IPC OFFICIAL RECRUITMENT PORTAL</div>
-        <a href="./index.html" class="portal-url">https://temp00t.github.io/ipc-recruitment/</a>
+        <div style="display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; margin:8px 0 14px;">
+          <img src="./assets/portal_qr.svg" alt="IPC 채용 포털 QR 코드" style="width:78px; height:78px; padding:4px; background:#fffdf8; border:1px solid rgba(140,103,38,0.5); border-radius:3px;" />
+          <a href="./index.html" class="portal-url" style="margin-bottom:0;">https://temp00t.github.io/ipc-recruitment/</a>
+        </div>
         <div class="portal-actions">
           <a href="./index.html" class="btn-enter">공식 채용 포털 입장하기 →</a>
           <button type="button" class="btn-copy" onclick="copyPortalLink(this)">포털 링크 복사</button>

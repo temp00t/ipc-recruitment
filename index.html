@@ -13,6 +13,11 @@
   <meta name="twitter:title" content="스타피스 컴퍼니(IPC) 2026년 12월 공식 채용 포털" />
   <meta name="twitter:description" content="가족 같은 분위기 · 포괄임금제 · 열정 환영 | 지금 바로 입사 지원하세요." />
   <meta name="twitter:image" content="https://temp00t.github.io/ipc-recruitment/assets/hero_key_visual.png" />
+  <script>
+    if (!location.search.includes("desktop=1") && (/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth <= 768)) {
+      location.replace("./mobile.html" + location.search + location.hash);
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700;800&family=IBM+Plex+Sans+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
