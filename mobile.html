@@ -1368,12 +1368,17 @@
     }
 
     /* Dedicated Mobile App-Like Overrides */
-    body {
+    html, body {
+      width: 100%;
       max-width: 100vw;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
       word-break: keep-all;
       overflow-wrap: break-word;
+    }
+    section, header, footer, .main-monitor, .channel-rack, .org-matrix, .screens-carousel-wrap, .pyramid-wrap, .apply-box {
+      max-width: 100%;
+      min-width: 0;
     }
     p, li, span, .monitor-caption p, .tier-detail p, .section-desc {
       word-break: keep-all;
@@ -1421,18 +1426,43 @@
     }
     .entry-overlay {
       align-items: flex-start;
+      justify-content: flex-start;
       padding: 12px;
+      width: 100%;
+      max-width: 100vw;
+      box-sizing: border-box;
     }
     .entry-banner {
-      grid-template-columns: 1fr;
+      display: flex;
+      flex-direction: column;
+      flex: 0 1 100%;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+    }
+    .entry-kicker {
+      flex-wrap: wrap;
+      letter-spacing: 1px;
+      font-size: 11px;
+    }
+    .entry-visual {
+      width: 100%;
+      border-right: none;
+      border-bottom: 1px solid var(--border-ice);
     }
     .entry-visual img {
+      width: 100%;
       max-height: 190px;
       min-height: 150px;
     }
     .entry-body {
+      min-width: 0;
+      width: 100%;
       padding: 18px 16px;
       gap: 11px;
+    }
+    .entry-title {
+      font-size: 21px;
     }
     .entry-grid {
       grid-template-columns: 1fr;
@@ -1449,10 +1479,24 @@
     }
     .hero {
       min-height: auto;
+      padding-top: 0;
+    }
+    .hero-bg {
+      position: relative;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .hero-vignette {
+      background: linear-gradient(180deg, rgba(6, 10, 20, 0.2) 0%, rgba(6, 10, 20, 0.35) 35%, rgba(6, 10, 20, 0.96) 58%, #060a14 100%);
     }
     .hero-content {
-      padding: 28px 16px 20px;
-      gap: 12px;
+      padding: 16px 16px 18px;
+      gap: 10px;
+      margin-top: -28px;
     }
     .hero-title {
       font-size: 27px;
@@ -1471,29 +1515,66 @@
       justify-content: center;
     }
     .hero-roster {
-      margin-top: 12px;
-      padding: 0 14px 22px;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      margin-top: 10px;
+      padding: 0 14px 20px;
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 10px;
+      scrollbar-width: none;
     }
+    .hero-roster::-webkit-scrollbar { display: none; }
     .exec-card {
-      padding: 10px;
+      flex: 0 0 68%;
+      scroll-snap-align: start;
+      padding: 12px;
     }
     .exec-name {
-      font-size: 13px;
+      font-size: 13.5px;
     }
     .section {
-      padding: 42px 14px;
+      padding: 36px 14px;
     }
     .section-title {
-      font-size: 23px;
+      font-size: 22px;
     }
-    .metrics-grid, .screen-wall, .pyramid-wrap, .apply-box, .hof-grid {
+    .screen-wall, .pyramid-wrap, .apply-box {
       grid-template-columns: 1fr;
     }
+    .metrics-grid, .hof-grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 12px;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .metrics-grid::-webkit-scrollbar,
+    .hof-grid::-webkit-scrollbar,
+    .channel-rack::-webkit-scrollbar,
+    .org-grid::-webkit-scrollbar,
+    .pyramid-stack::-webkit-scrollbar {
+      display: none;
+    }
+    .metric-box {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+    }
+    .hof-card {
+      flex: 0 0 84%;
+      scroll-snap-align: start;
+    }
     .channel-rack {
-      grid-template-columns: repeat(2, 1fr);
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
       gap: 10px;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .channel-btn {
+      flex: 0 0 46%;
+      scroll-snap-align: start;
     }
     .channel-label {
       flex-direction: column;
@@ -1519,11 +1600,32 @@
       padding: 16px 12px;
     }
     .org-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 10px;
+      padding-bottom: 6px;
+      scrollbar-width: none;
     }
-    .tier-1, .tier-2, .tier-3, .tier-4 {
-      width: 100%;
+    .stone-node {
+      flex: 0 0 44%;
+      scroll-snap-align: start;
+    }
+    .pyramid-stack {
+      display: flex;
+      flex-direction: row;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 8px;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .tier-btn {
+      flex: 0 0 auto;
+      width: auto !important;
+      min-width: 145px;
+      scroll-snap-align: start;
+      padding: 10px 14px;
     }
     .form-input, .form-select {
       font-size: 16px;
