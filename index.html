@@ -70,7 +70,7 @@
       border-bottom: 1px solid var(--border-ice);
     }
     .nav-inner {
-      max-width: 1280px;
+      max-width: 1460px;
       margin: 0 auto;
       padding: 12px 24px;
       display: flex;
@@ -180,7 +180,7 @@
     .hero-content {
       position: relative;
       z-index: 3;
-      max-width: 1280px;
+      max-width: 1460px;
       width: 100%;
       margin: 0 auto;
       padding: 46px 24px 36px;
@@ -206,9 +206,11 @@
       background: rgba(158, 197, 248, 0.5);
     }
     .hero-title {
-      font-size: clamp(34px, 5vw, 56px);
-      font-weight: 900;
-      line-height: 1.15;
+      font-family: 'Hahmlet', 'IBM Plex Sans KR', 'Noto Sans KR', sans-serif;
+      font-size: clamp(34px, 4.9vw, 60px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: 0.04em;
       background: linear-gradient(180deg, #ffffff 35%, #c5dcf8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -263,10 +265,10 @@
     .hero-roster {
       position: relative;
       z-index: 3;
-      max-width: 1280px;
+      max-width: 1460px;
       width: 100%;
-      margin: 220px auto 0;
-      padding: 0 24px 32px;
+      margin: 0 auto;
+      padding: 28px 24px 18px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
@@ -301,7 +303,7 @@
     .section {
       position: relative;
       z-index: 2;
-      max-width: 1280px;
+      max-width: 1460px;
       margin: 0 auto;
       padding: 80px 24px;
     }
@@ -859,6 +861,71 @@
     @media (max-width: 960px) {
       .hof-grid { grid-template-columns: 1fr; }
     }
+
+    /* PC Vertical Side Mottoes (Inspired by IPC Poster) */
+    .hero-side-motto {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-54%);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      pointer-events: none;
+      user-select: none;
+    }
+    .hero-side-motto.left { left: max(28px, 4vw); }
+    .hero-side-motto.right { right: max(28px, 4vw); }
+    .motto-diamond {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 10px;
+    }
+    .motto-diamond::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 66px;
+      height: 66px;
+      transform: translate(-50%, -50%) rotate(45deg);
+      border: 1px solid rgba(158, 197, 248, 0.28);
+      background: linear-gradient(135deg, rgba(158, 197, 248, 0.08), rgba(230, 195, 115, 0.04));
+      box-shadow: 0 0 24px rgba(158, 197, 248, 0.08);
+      z-index: -1;
+    }
+    .motto-vert {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      line-height: 1;
+    }
+    .motto-vert.top {
+      font-size: 28px;
+      background: linear-gradient(180deg, #ffffff 0%, #c8dff9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.75));
+    }
+    .motto-vert.bot {
+      font-size: 24px;
+      background: linear-gradient(180deg, #a8c0dc 0%, rgba(156, 179, 214, 0.25) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .motto-line {
+      width: 1px;
+      height: 56px;
+      background: linear-gradient(180deg, rgba(158, 197, 248, 0.55), transparent);
+    }
+    @media (max-width: 1120px) {
+      .hero-side-motto { display: none; }
+    }
     .cinema-screen .monitor-viewport img {
       object-position: center;
     }
@@ -1397,7 +1464,8 @@
         </h2>
 
         <p class="entry-subtitle">
-          은하계 최대 자본 스타피스 컴퍼니에서 2026년 12월 신규 계약직 인재를 긴급 모집합니다. 공고를 확인하신 후 포털에 입장해 주세요.
+          스타피스 컴퍼니에서 2026년 12월 신규 계약직 인재를 긴급 모집합니다.<br />
+          공고를 확인하신 후 포털에 입장해 주세요.
         </p>
 
         <div class="entry-grid">
@@ -1474,6 +1542,22 @@
     <img class="hero-bg" src="./assets/hero_key_visual.png" alt="스타피스 컴퍼니 전략투자부" />
     <div class="hero-vignette"></div>
 
+    <div class="hero-side-motto left" aria-hidden="true">
+      <div class="motto-diamond">
+        <span class="motto-vert top">원가는</span>
+      </div>
+      <span class="motto-vert bot">내리고</span>
+      <span class="motto-line"></span>
+    </div>
+
+    <div class="hero-side-motto right" aria-hidden="true">
+      <div class="motto-diamond">
+        <span class="motto-vert top">수익은</span>
+      </div>
+      <span class="motto-vert bot">올리고</span>
+      <span class="motto-line"></span>
+    </div>
+
     <div class="hero-content">
       <div class="hero-eyebrow">10인의 스톤하트 · 전략투자부 인재 영입</div>
       <h1 class="hero-title">스타피스 컴퍼니 직원 채용 중!</h1>
@@ -1485,16 +1569,11 @@
         <span>열정 환영</span>
         <span class="badge-urgent">계약직 급구!!</span>
       </div>
-      <div class="hero-kpis">
-        <span class="kpi-tag">▼ 원가는 내리고</span>
-        <span class="kpi-tag">▲ 수익은 올리고</span>
-      </div>
-      <div class="hero-actions">
-        <a href="#apply" class="btn-primary">3초 만에 입사 지원하기 →</a>
-        <button class="btn-outline" onclick="openPosterModal()">공식 채용 포스터 보기</button>
-      </div>
     </div>
+  </section>
 
+  <!-- Executive Roster & Primary Actions Below Hero Visual -->
+  <div style="position: relative; z-index: 3; background: linear-gradient(180deg, #060a14 0%, rgba(10, 16, 32, 0.7) 100%); border-bottom: 1px solid var(--border-ice);">
     <div class="hero-roster">
       <div class="exec-card">
         <div class="exec-top"><span class="rank-chip">P46</span><span class="exec-name">어벤츄린 사원</span></div>
@@ -1513,7 +1592,12 @@
         <div class="exec-alias">전당의 비취 · 전략투자부</div>
       </div>
     </div>
-  </section>
+
+    <div class="hero-actions" style="justify-content: center; padding: 0 24px 32px;">
+      <a href="#apply" class="btn-primary">3초 만에 입사 지원하기 →</a>
+      <button class="btn-outline" onclick="openPosterModal()">공식 채용 포스터 보기</button>
+    </div>
+  </div>
 
   <!-- Vision & Metrics -->
   <section id="vision" class="section">
@@ -1766,7 +1850,7 @@
         <span class="section-tag">FAST-TRACK APPLICATION</span>
         <h2 class="section-title" style="margin: 8px 0 12px;">지금 바로 지원하세요</h2>
         <p class="section-desc" style="margin-bottom: 18px;">
-          복잡한 서류 전형과 면접? 스타피스 컴퍼니는 지원자의 <strong>‘열정’</strong>과 <strong>‘서명’</strong>만 봅니다.
+          복잡한 서류 전형과 면접? 스타피스 컴퍼니는 지원자의 <strong>‘열정’</strong>과 <strong>‘서명’</strong>만 봅니다.<br /><br />
           지원 버튼 클릭과 동시에 전자 근로계약이 체결됩니다.
         </p>
         <div class="creed-strip" style="font-size: 12.5px; padding: 12px 16px;">
@@ -1822,13 +1906,16 @@
   <!-- Chairman & Employees of the Year (Presented by Chief Secretary) -->
   <section id="chairman" class="section">
     <div class="section-header">
-      <span class="section-tag">P50 // SUPREME DIRECTORATE</span>
+      <span class="section-tag">TOP SECRET // SUPREME DIRECTORATE</span>
       <h2 class="section-title">회장 소개 &amp; 올해의 우수사원</h2>
-      <p class="section-desc">수석 비서실이 공식 보고하는 USER 회장님 및 역대 우수사원 명예의 전당입니다.</p>
+      <p class="section-desc" style="font-size: 13.5px; opacity: 0.9;">
+        "쉿, 여기까지 내려오신 분께만!"<br />
+        "외부 발설 금지 — 수석 비서실이 몰래 전하는 USER 회장님과 역대 우수사원 비밀 파일입니다."
+      </p>
     </div>
 
     <div class="chairman-briefing">
-      <div class="agy-speaker">🕶️ BRIEFING BY CHIEF SECRETARY · 수석 비서실</div>
+      <div class="agy-speaker">BRIEFING BY CHIEF SECRETARY · 수석 비서실</div>
       <h3 class="chairman-quote-title">“<span>USER 회장님</span>은 바로…”</h3>
       <div class="chairman-copy">
         <p>
@@ -1937,7 +2024,7 @@
         badge: "10인의 스톤하트",
         img: "./assets/dept_investment.jpg",
         short: "은하계 리스크 평가, 자산 운용 및 고위험 채권 회수(물리) 총괄.",
-        detail: "부장 다이아몬드(P47)와 '10인의 스톤하트'가 소속된 핵심 수익 부서입니다. 펄·제이드 과장(P46), 토파즈 대리(P44), 어벤츄린 사원이 여러분의 실적을 감시합니다.",
+        detail: "부장 다이아몬드(P47)와 '10인의 스톤하트'가 소속된 핵심 수익 부서입니다.<br />펄·제이드 과장(P46), 토파즈 대리(P44), 어벤츄린 사원이 여러분의 실적을 감시합니다.",
         perk: "배정 시 P13 계약직 초임 · 압류 현장 동행 수당(없음)"
       },
       {
@@ -1946,7 +2033,7 @@
         badge: "오지 파견 1순위",
         img: "./assets/dept_marketing.jpg",
         short: "미개척 성계 통신망 연결, 신용 포인트 보급 및 신규 지사 개척.",
-        detail: "연락이 두절된 행성이나 신규 세계에 지사를 세우고 컴퍼니의 경제 생태계를 이식합니다. 돌아오는 우주선 편도는 자비 부담일 수 있습니다.",
+        detail: "연락이 두절된 행성이나 신규 세계에 지사를 세우고 컴퍼니의 경제 생태계를 이식합니다.<br />돌아오는 우주선 편도는 자비 부담일 수 있습니다.",
         perk: "배정 시 P13~P16 · 우주복 기본 지급(산소 리필 별도)"
       },
       {
@@ -1955,7 +2042,7 @@
         badge: "초차원 R&D",
         img: "./assets/dept_tech.jpg",
         short: "우주 함대, 차원 병기, 인공지능 및 첨단 생체공학 기술 연구.",
-        detail: "컴퍼니의 압도적 무력과 인프라를 뒷받침하는 기술 심장부. 철야 연구가 일상이며 카페인 대신 에너지 큐브가 제공됩니다.",
+        detail: "컴퍼니의 압도적 무력과 인프라를 뒷받침하는 기술 심장부.<br />철야 연구가 일상이며 카페인 대신 에너지 큐브가 제공됩니다.",
         perk: "배정 시 P13 연구 보조 · 실험 중 실종 시 영웅 대우"
       },
       {
@@ -1964,7 +2051,7 @@
         badge: "우주 물류",
         img: "./assets/dept_logistics.jpg",
         short: "USER의 장벽 구축을 위한 초광속 성간 자재 조달 및 운송.",
-        detail: "보존의 에이언즈 클리포트께 바칠 천문학적 규모의 자재를 실어 나릅니다. 야간 항해 및 소행성대 통과 업무가 잦습니다.",
+        detail: "보존의 에이언즈 클리포트께 바칠 천문학적 규모의 자재를 실어 나릅니다.<br />야간 항해 및 소행성대 통과 업무가 잦습니다.",
         perk: "배정 시 P13 하역 지원 · USER 축복 1회권"
       },
       {
@@ -1973,7 +2060,7 @@
         badge: "열정 관리",
         img: "./assets/dept_talent.jpg",
         short: "전 직원 사기 진작, 열정 페이 유지 및 사내 정신 건강(세뇌) 케어.",
-        detail: "직원이 '힘들다'는 생각을 하기 전에 격려 프로그램을 가동합니다. '가족 같은 분위기' 슬로건의 원조 부서입니다.",
+        detail: "직원이 '힘들다'는 생각을 하기 전에 격려 프로그램을 가동합니다.<br />'가족 같은 분위기' 슬로건의 원조 부서입니다.",
         perk: "배정 시 P13 · 매일 아침 컴퍼니 찬가 3회 제창"
       },
       {
@@ -1982,7 +2069,7 @@
         badge: "보존의 전통",
         img: "./assets/dept_traditional.jpg",
         short: "컴퍼니 창립 이념 계승 및 장기 보존 프로젝트 총괄 운영.",
-        detail: "수천 앰버 기원 동안 이어져 온 컴퍼니의 전통과 의전을 담당합니다. 보수적인 복장 규정과 엄격한 서열 문화가 특징입니다.",
+        detail: "수천 앰버 기원 동안 이어져 온 컴퍼니의 전통과 의전을 담당합니다.<br />보수적인 복장 규정과 엄격한 서열 문화가 특징입니다.",
         perk: "배정 시 P13 · 선배님 커피 심부름 경력 인정"
       }
     ];
@@ -2073,7 +2160,7 @@
       document.getElementById("mainChannelBadge").textContent = d.badge;
       document.getElementById("mainScreenEn").textContent = d.en.toUpperCase();
       document.getElementById("mainScreenTitle").textContent = d.name;
-      document.getElementById("mainScreenDesc").textContent = d.detail;
+      document.getElementById("mainScreenDesc").innerHTML = d.detail;
       document.getElementById("mainScreenPerk").textContent = `📌 처우: ${d.perk}`;
       document.getElementById("mainScreenBtn").onclick = () => {
         document.getElementById("applicantDept").value = d.name;

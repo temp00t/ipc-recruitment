@@ -6,7 +6,7 @@
   <title>Interastral Peace Corporation (IPC) — Official Recruitment Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-deep: #060a14;
@@ -55,7 +55,7 @@
       border-bottom: 1px solid var(--border-ice);
     }
     .nav-inner {
-      max-width: 1280px;
+      max-width: 1460px;
       margin: 0 auto;
       padding: 12px 24px;
       display: flex;
@@ -156,7 +156,7 @@
     .hero-content {
       position: relative;
       z-index: 3;
-      max-width: 1280px;
+      max-width: 1460px;
       width: 100%;
       margin: 0 auto;
       padding: 46px 24px 36px;
@@ -182,10 +182,12 @@
       background: rgba(158, 197, 248, 0.5);
     }
     .hero-title {
-      font-size: clamp(32px, 4.6vw, 52px);
-      font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: -0.5px;
+      font-family: 'Cinzel', 'Outfit', sans-serif;
+      font-size: clamp(30px, 4.3vw, 56px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: 0.06em;
+      max-width: 1080px;
       background: linear-gradient(180deg, #ffffff 35%, #c5dcf8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -229,10 +231,10 @@
     .hero-roster {
       position: relative;
       z-index: 3;
-      max-width: 1280px;
+      max-width: 1460px;
       width: 100%;
-      margin: 220px auto 0;
-      padding: 0 24px 32px;
+      margin: 0 auto;
+      padding: 28px 24px 18px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
@@ -264,11 +266,11 @@
     .exec-alias { font-size: 12px; color: var(--text-sub); }
 
     /* Sections */
-    .section { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 80px 24px; }
+    .section { position: relative; z-index: 2; max-width: 1460px; margin: 0 auto; padding: 80px 24px; }
     .section-header { margin-bottom: 40px; display: flex; flex-direction: column; gap: 8px; }
     .section-tag { font-size: 12px; font-weight: 800; letter-spacing: 2.5px; color: var(--gold); text-transform: uppercase; }
     .section-title { font-size: clamp(26px, 3.2vw, 36px); font-weight: 900; color: #fff; }
-    .section-desc { color: var(--text-sub); font-size: 15px; max-width: 700px; }
+    .section-desc { color: var(--text-sub); font-size: 15px; max-width: 880px; }
 
     /* Metrics */
     .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 24px; }
@@ -553,6 +555,70 @@
       .org-grid { grid-template-columns: repeat(2, 1fr); }
       .tier-1, .tier-2, .tier-3, .tier-4 { width: 100%; }
     }
+
+    /* PC Vertical Side Mottoes */
+    .hero-side-motto {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-54%);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      pointer-events: none;
+      user-select: none;
+    }
+    .hero-side-motto.left { left: max(28px, 4vw); }
+    .hero-side-motto.right { right: max(28px, 4vw); }
+    .motto-diamond {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 8px;
+    }
+    .motto-diamond::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 62px;
+      height: 62px;
+      transform: translate(-50%, -50%) rotate(45deg);
+      border: 1px solid rgba(158, 197, 248, 0.28);
+      background: linear-gradient(135deg, rgba(158, 197, 248, 0.08), rgba(230, 195, 115, 0.04));
+      box-shadow: 0 0 24px rgba(158, 197, 248, 0.08);
+      z-index: -1;
+    }
+    .motto-vert {
+      writing-mode: vertical-rl;
+      font-family: 'Cinzel', 'Outfit', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      line-height: 1;
+    }
+    .hero-side-motto.left .motto-vert { transform: rotate(180deg); }
+    .motto-vert.top {
+      font-size: 20px;
+      background: linear-gradient(180deg, #ffffff 0%, #c8dff9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .motto-vert.bot {
+      font-size: 17px;
+      background: linear-gradient(180deg, #a8c0dc 0%, rgba(156, 179, 214, 0.28) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .motto-line {
+      width: 1px;
+      height: 52px;
+      background: linear-gradient(180deg, rgba(158, 197, 248, 0.55), transparent);
+    }
+    @media (max-width: 1120px) {
+      .hero-side-motto { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -590,6 +656,22 @@
     <img class="hero-bg" src="./assets/hero_key_visual.png" alt="IPC Strategic Investment Department" />
     <div class="hero-vignette"></div>
 
+    <div class="hero-side-motto left" aria-hidden="true">
+      <div class="motto-diamond">
+        <span class="motto-vert top">CUTTING</span>
+      </div>
+      <span class="motto-vert bot">COSTS</span>
+      <span class="motto-line"></span>
+    </div>
+
+    <div class="hero-side-motto right" aria-hidden="true">
+      <div class="motto-diamond">
+        <span class="motto-vert top">MAXIMIZING</span>
+      </div>
+      <span class="motto-vert bot">PROFITS</span>
+      <span class="motto-line"></span>
+    </div>
+
     <div class="hero-content">
       <div class="hero-eyebrow">TEN STONEHEARTS · STRATEGIC INVESTMENT DEPT.</div>
       <h1 class="hero-title">INTERASTRAL PEACE CORP. IS HIRING!</h1>
@@ -601,16 +683,11 @@
         <span>Passion Welcome</span>
         <span class="badge-urgent">CONTRACTORS URGENT!!</span>
       </div>
-      <div class="hero-kpis">
-        <span class="kpi-tag">▼ CUTTING COSTS</span>
-        <span class="kpi-tag">▲ MAXIMIZING PROFITS</span>
-      </div>
-      <div class="hero-actions">
-        <a href="#apply" class="btn-primary">Apply in 3 Seconds →</a>
-        <button class="btn-outline" onclick="openPosterModal()">View Official Poster</button>
-      </div>
     </div>
+  </section>
 
+  <!-- Executive Roster & Primary Actions Below Hero Visual -->
+  <div style="position: relative; z-index: 3; background: linear-gradient(180deg, #060a14 0%, rgba(10, 16, 32, 0.7) 100%); border-bottom: 1px solid var(--border-ice);">
     <div class="hero-roster">
       <div class="exec-card">
         <div class="exec-top"><span class="rank-chip">P46</span><span class="exec-name">Aventurine</span></div>
@@ -629,7 +706,12 @@
         <div class="exec-alias">Senior Manager · Pawnshops</div>
       </div>
     </div>
-  </section>
+
+    <div class="hero-actions" style="justify-content: center; padding: 0 24px 32px;">
+      <a href="#apply" class="btn-primary">Apply in 3 Seconds →</a>
+      <button class="btn-outline" onclick="openPosterModal()">View Official Poster</button>
+    </div>
+  </div>
 
   <section id="vision" class="section">
     <div class="section-header">

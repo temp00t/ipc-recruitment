@@ -201,9 +201,11 @@
       background: rgba(158, 197, 248, 0.5);
     }
     .hero-title {
-      font-size: clamp(34px, 5vw, 56px);
-      font-weight: 900;
-      line-height: 1.15;
+      font-family: 'Hahmlet', 'IBM Plex Sans KR', 'Noto Sans KR', sans-serif;
+      font-size: clamp(34px, 4.9vw, 60px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: 0.04em;
       background: linear-gradient(180deg, #ffffff 35%, #c5dcf8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -1533,10 +1535,30 @@
       font-size: 13.5px;
     }
     .section {
-      padding: 36px 14px;
+      padding: 34px 14px;
+      border-bottom: 1px solid rgba(158, 197, 248, 0.1);
+    }
+    .section-header {
+      margin-bottom: 18px;
+      gap: 6px;
     }
     .section-title {
-      font-size: 22px;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+    .section-desc {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .monitor-viewport {
+      max-height: 195px;
+    }
+    .cinema-screen .monitor-viewport {
+      max-height: 205px;
+    }
+    .org-head-node {
+      padding: 8px 14px;
+      margin: 0 auto 14px;
     }
     .screen-wall, .pyramid-wrap, .apply-box {
       grid-template-columns: 1fr;
@@ -1565,27 +1587,24 @@
       scroll-snap-align: start;
     }
     .channel-rack {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
       padding-bottom: 4px;
-      scrollbar-width: none;
     }
     .channel-btn {
-      flex: 0 0 46%;
-      scroll-snap-align: start;
+      width: 100%;
     }
     .channel-label {
       flex-direction: column;
       align-items: flex-start;
-      font-size: 13px;
-      line-height: 1.35;
-      padding: 9px 10px;
-      gap: 3px;
+      font-size: 11px;
+      line-height: 1.3;
+      padding: 6px 6px;
+      gap: 2px;
     }
     .channel-label span {
-      font-size: 11px;
+      font-size: 9.5px;
       color: var(--ice);
       white-space: nowrap;
     }
@@ -1600,7 +1619,11 @@
       padding: 16px 12px;
     }
     .org-grid {
-      display: flex;
+      display: grid;
+      grid-template-columns: none !important;
+      grid-template-rows: repeat(2, auto);
+      grid-auto-flow: column;
+      grid-auto-columns: 152px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       gap: 10px;
@@ -1608,8 +1631,51 @@
       scrollbar-width: none;
     }
     .stone-node {
-      flex: 0 0 44%;
+      width: 152px;
       scroll-snap-align: start;
+      padding: 12px 10px;
+    }
+    .stone-name {
+      font-size: 13.5px;
+    }
+    .stone-alias {
+      font-size: 11px;
+    }
+    .monitor-caption {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+      padding: 16px 14px;
+    }
+    .monitor-caption p {
+      font-size: 13px;
+      line-height: 1.68;
+    }
+    #mainScreenBtn {
+      width: 100%;
+      justify-content: center;
+    }
+    .chairman-teaser {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 15px;
+    }
+    .chairman-teaser strong {
+      display: block;
+      margin-bottom: 4px;
+      line-height: 1.45;
+    }
+    .chairman-teaser span {
+      display: block;
+      line-height: 1.55;
+    }
+    .chairman-teaser .lock-pill {
+      align-self: flex-end;
+      font-size: 10.5px;
+      padding: 3px 8px;
+      letter-spacing: 0.4px;
     }
     .pyramid-stack {
       display: flex;
@@ -1623,15 +1689,65 @@
     .tier-btn {
       flex: 0 0 auto;
       width: auto !important;
-      min-width: 145px;
+      min-width: 116px;
       scroll-snap-align: start;
-      padding: 10px 14px;
+      padding: 8px 11px;
+      gap: 2px;
     }
-    .form-input, .form-select {
+    .tier-code {
+      font-size: 14px;
+    }
+    .tier-sub {
+      font-size: 10.5px;
+      line-height: 1.3;
+    }
+    .tier-detail-card h3 {
+      font-size: 18px;
+      line-height: 1.35;
+    }
+    .form-control, .form-input, .form-select {
       font-size: 16px;
     }
+    .checkbox-row span {
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
     .chairman-briefing {
-      padding: 20px 16px;
+      padding: 14px 14px;
+      margin-bottom: 12px;
+    }
+    .agy-speaker {
+      font-size: 10px;
+      padding: 4px 9px;
+      margin-bottom: 8px;
+    }
+    .chairman-quote-title {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+    .chairman-copy {
+      gap: 8px;
+    }
+    .chairman-copy p {
+      font-size: 12.5px;
+      line-height: 1.62;
+    }
+    .agy-ps {
+      margin-top: 10px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+    .hof-card {
+      padding: 14px 14px;
+      gap: 8px;
+    }
+    .hof-year-num {
+      font-size: 18px;
+    }
+    .hof-chip {
+      font-size: 11.5px;
+      padding: 4px 8px;
     }
     .ipc-player {
       left: 10px;
@@ -1646,6 +1762,76 @@
     }
     footer {
       padding: 28px 16px 115px;
+    }
+
+    /* Quick Jump App Nav */
+    .mobile-quick-nav {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 8px 14px 10px;
+      border-top: 1px solid rgba(158, 197, 248, 0.12);
+      scrollbar-width: none;
+    }
+    .mobile-quick-nav::-webkit-scrollbar { display: none; }
+    .quick-chip {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ice);
+      background: rgba(14, 22, 42, 0.85);
+      border: 1px solid var(--border-ice);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .quick-chip:active {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Swipe Hint Badge */
+    .swipe-hint {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin: 0 0 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ice);
+      opacity: 0.85;
+      letter-spacing: 0.4px;
+    }
+    .swipe-hint span {
+      background: rgba(158, 197, 248, 0.1);
+      border: 1px solid rgba(158, 197, 248, 0.25);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Mobile Share Box */
+    .mobile-share-wrap {
+      padding: 0 14px 10px;
+      max-width: 100%;
+    }
+    .btn-share-mobile {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 4px;
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(135deg, rgba(230, 195, 115, 0.16), rgba(14, 22, 42, 0.92));
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
   </style>
 </head>
@@ -1673,7 +1859,8 @@
         </h2>
 
         <p class="entry-subtitle">
-          은하계 최대 자본 스타피스 컴퍼니에서 2026년 12월 신규 계약직 인재를 긴급 모집합니다. 공고를 확인하신 후 포털에 입장해 주세요.
+          스타피스 컴퍼니에서 2026년 12월 신규 계약직 인재를 긴급 모집합니다.<br />
+          공고를 확인하신 후 포털에 입장해 주세요.
         </p>
 
         <div class="entry-grid">
@@ -1742,6 +1929,14 @@
         <a href="#apply" class="btn-primary">지원하기</a>
       </div>
     </div>
+    <nav class="mobile-quick-nav" aria-label="빠른 섹션 이동">
+      <a href="#vision" class="quick-chip">기업 강령</a>
+      <a href="#departments" class="quick-chip">6대 사업부</a>
+      <a href="#stonehearts" class="quick-chip">스톤하트</a>
+      <a href="#ranks" class="quick-chip">직급 체계</a>
+      <a href="#apply" class="quick-chip">입사 지원</a>
+      <a href="#chairman" class="quick-chip">회장 소개</a>
+    </nav>
   </header>
 
   <!-- Hero Section -->
@@ -1760,16 +1955,9 @@
         <span>열정 환영</span>
         <span class="badge-urgent">계약직 급구!!</span>
       </div>
-      <div class="hero-kpis">
-        <span class="kpi-tag">▼ 원가는 내리고</span>
-        <span class="kpi-tag">▲ 수익은 올리고</span>
-      </div>
-      <div class="hero-actions">
-        <a href="#apply" class="btn-primary">3초 만에 입사 지원하기 →</a>
-        <button class="btn-outline" onclick="openPosterModal()">공식 채용 포스터 보기</button>
-      </div>
     </div>
 
+    <div class="swipe-hint" style="padding: 0 14px;"><span>← 밀어서 보기 →</span></div>
     <div class="hero-roster">
       <div class="exec-card">
         <div class="exec-top"><span class="rank-chip">P46</span><span class="exec-name">어벤츄린 사원</span></div>
@@ -1788,6 +1976,11 @@
         <div class="exec-alias">전당의 비취 · 전략투자부</div>
       </div>
     </div>
+
+    <div class="hero-actions" style="position: relative; z-index: 3; justify-content: center; padding: 0 14px 26px;">
+      <a href="#apply" class="btn-primary">3초 만에 입사 지원하기 →</a>
+      <button class="btn-outline" onclick="openPosterModal()">공식 채용 포스터 보기</button>
+    </div>
   </section>
 
   <!-- Vision & Metrics -->
@@ -1798,6 +1991,7 @@
       <p class="section-desc">스타피스 컴퍼니는 소셜, 금융, 네트워크, 과학, 엔터테인먼트 등 전 은하계로 사업 영역을 확장하고 있습니다.</p>
     </div>
 
+    <div class="swipe-hint"><span>← 밀어서 보기 →</span></div>
     <div class="metrics-grid">
       <div class="metric-box">
         <div class="metric-num">99.4%</div>
@@ -1862,7 +2056,7 @@
     <div class="section-header">
       <span class="section-tag">STRATEGIC INVESTMENT DEPT.</span>
       <h2 class="section-title">10인의 스톤하트 &amp; 경영진 브리핑 스크린</h2>
-      <p class="section-desc">부장 다이아몬드(P47) 직속의 엘리트 집단. 신입사원 여러분의 업무 평가와 채무(?) 관리를 직접 담당합니다.</p>
+      <p class="section-desc">부장 다이아몬드(P47) 직속의 엘리트 집단.<br />신입사원 여러분의 업무 평가와 채무(?) 관리를 직접 담당합니다.</p>
     </div>
 
     <div class="screens-carousel-wrap">
@@ -1990,6 +2184,7 @@
         <span class="stone-alias">○○의 금강석 · 전략투자부 총괄</span>
       </div>
 
+      <div class="swipe-hint"><span>← 10인 스톤하트 밀어서 보기 →</span></div>
       <div class="org-grid" id="stoneheartsGrid"></div>
 
       <a href="#chairman" class="chairman-teaser" style="transition: border-color 0.2s;">
@@ -2011,6 +2206,7 @@
     </div>
 
     <div class="pyramid-wrap">
+      <div class="swipe-hint"><span>← 직급 탭 밀어서 선택 →</span></div>
       <div class="pyramid-stack">
         <button class="tier-btn tier-1" onclick="selectTier(0, this)">
           <span class="tier-code">P50</span>
@@ -2044,7 +2240,7 @@
           복잡한 서류 전형과 면접? 스타피스 컴퍼니는 지원자의 <strong>‘열정’</strong>과 <strong>‘서명’</strong>만 봅니다.
           지원 버튼 클릭과 동시에 전자 근로계약이 체결됩니다.
         </p>
-        <div class="creed-strip" style="font-size: 12.5px; padding: 12px 16px;">
+        <div class="creed-strip" style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 12.5px; padding: 12px 16px;">
           <span>✓ 학력·경력 무관</span>
           <span>✓ 포괄임금제 필수</span>
           <span>✓ 즉시 은하계 파견</span>
@@ -2097,13 +2293,16 @@
   <!-- Chairman & Employees of the Year (Presented by Chief Secretary) -->
   <section id="chairman" class="section">
     <div class="section-header">
-      <span class="section-tag">P50 // SUPREME DIRECTORATE</span>
+      <span class="section-tag">TOP SECRET // SUPREME DIRECTORATE</span>
       <h2 class="section-title">회장 소개 &amp; 올해의 우수사원</h2>
-      <p class="section-desc">수석 비서실이 공식 보고하는 USER 회장님 및 역대 우수사원 명예의 전당입니다.</p>
+      <p class="section-desc" style="font-size: 12.5px; opacity: 0.9;">
+        "쉿, 여기까지 내려오신 분께만!"<br />
+        "외부 발설 금지 — 수석 비서실이 몰래 전하는 USER 회장님과 역대 우수사원 비밀 파일입니다."
+      </p>
     </div>
 
     <div class="chairman-briefing">
-      <div class="agy-speaker">🕶️ BRIEFING BY CHIEF SECRETARY · 수석 비서실</div>
+      <div class="agy-speaker">BRIEFING BY CHIEF SECRETARY · 수석 비서실</div>
       <h3 class="chairman-quote-title">“<span>USER 회장님</span>은 바로…”</h3>
       <div class="chairman-copy">
         <p>
@@ -2122,6 +2321,7 @@
       </div>
     </div>
 
+    <div class="swipe-hint"><span>← 연도별 밀어서 보기 →</span></div>
     <div class="hof-grid">
       <div class="hof-card">
         <div class="hof-year">
@@ -2163,6 +2363,12 @@
       </div>
     </div>
   </section>
+
+  <div class="mobile-share-wrap">
+    <button type="button" class="btn-share-mobile" onclick="sharePortal(this)">
+      📤 이 채용 공고 친구에게 공유하기
+    </button>
+  </div>
 
   <footer>
     <p>INTERASTRAL PEACE CORPORATION · 스타피스 컴퍼니 채용 포털 (팬메이드 패러디 사이트)</p>
@@ -2213,7 +2419,7 @@
         badge: "10인의 스톤하트",
         img: "./assets/dept_investment.jpg",
         short: "은하계 리스크 평가, 자산 운용 및 고위험 채권 회수(물리) 총괄.",
-        detail: "부장 다이아몬드(P47)와 '10인의 스톤하트'가 소속된 핵심 수익 부서입니다. 펄·제이드 과장(P46), 토파즈 대리(P44), 어벤츄린 사원이 여러분의 실적을 감시합니다.",
+        detail: "부장 다이아몬드(P47)와 '10인의 스톤하트'가 소속된 핵심 수익 부서입니다.<br />펄·제이드 과장(P46), 토파즈 대리(P44), 어벤츄린 사원이 여러분의 실적을 감시합니다.",
         perk: "배정 시 P13 계약직 초임 · 압류 현장 동행 수당(없음)"
       },
       {
@@ -2222,7 +2428,7 @@
         badge: "오지 파견 1순위",
         img: "./assets/dept_marketing.jpg",
         short: "미개척 성계 통신망 연결, 신용 포인트 보급 및 신규 지사 개척.",
-        detail: "연락이 두절된 행성이나 신규 세계에 지사를 세우고 컴퍼니의 경제 생태계를 이식합니다. 돌아오는 우주선 편도는 자비 부담일 수 있습니다.",
+        detail: "연락이 두절된 행성이나 신규 세계에 지사를 세우고 컴퍼니의 경제 생태계를 이식합니다.<br />돌아오는 우주선 편도는 자비 부담일 수 있습니다.",
         perk: "배정 시 P13~P16 · 우주복 기본 지급(산소 리필 별도)"
       },
       {
@@ -2231,7 +2437,7 @@
         badge: "초차원 R&D",
         img: "./assets/dept_tech.jpg",
         short: "우주 함대, 차원 병기, 인공지능 및 첨단 생체공학 기술 연구.",
-        detail: "컴퍼니의 압도적 무력과 인프라를 뒷받침하는 기술 심장부. 철야 연구가 일상이며 카페인 대신 에너지 큐브가 제공됩니다.",
+        detail: "컴퍼니의 압도적 무력과 인프라를 뒷받침하는 기술 심장부.<br />철야 연구가 일상이며 카페인 대신 에너지 큐브가 제공됩니다.",
         perk: "배정 시 P13 연구 보조 · 실험 중 실종 시 영웅 대우"
       },
       {
@@ -2240,7 +2446,7 @@
         badge: "우주 물류",
         img: "./assets/dept_logistics.jpg",
         short: "USER의 장벽 구축을 위한 초광속 성간 자재 조달 및 운송.",
-        detail: "보존의 에이언즈 클리포트께 바칠 천문학적 규모의 자재를 실어 나릅니다. 야간 항해 및 소행성대 통과 업무가 잦습니다.",
+        detail: "보존의 에이언즈 클리포트께 바칠 천문학적 규모의 자재를 실어 나릅니다.<br />야간 항해 및 소행성대 통과 업무가 잦습니다.",
         perk: "배정 시 P13 하역 지원 · USER 축복 1회권"
       },
       {
@@ -2249,7 +2455,7 @@
         badge: "열정 관리",
         img: "./assets/dept_talent.jpg",
         short: "전 직원 사기 진작, 열정 페이 유지 및 사내 정신 건강(세뇌) 케어.",
-        detail: "직원이 '힘들다'는 생각을 하기 전에 격려 프로그램을 가동합니다. '가족 같은 분위기' 슬로건의 원조 부서입니다.",
+        detail: "직원이 '힘들다'는 생각을 하기 전에 격려 프로그램을 가동합니다.<br />'가족 같은 분위기' 슬로건의 원조 부서입니다.",
         perk: "배정 시 P13 · 매일 아침 컴퍼니 찬가 3회 제창"
       },
       {
@@ -2258,7 +2464,7 @@
         badge: "보존의 전통",
         img: "./assets/dept_traditional.jpg",
         short: "컴퍼니 창립 이념 계승 및 장기 보존 프로젝트 총괄 운영.",
-        detail: "수천 앰버 기원 동안 이어져 온 컴퍼니의 전통과 의전을 담당합니다. 보수적인 복장 규정과 엄격한 서열 문화가 특징입니다.",
+        detail: "수천 앰버 기원 동안 이어져 온 컴퍼니의 전통과 의전을 담당합니다.<br />보수적인 복장 규정과 엄격한 서열 문화가 특징입니다.",
         perk: "배정 시 P13 · 선배님 커피 심부름 경력 인정"
       }
     ];
@@ -2296,7 +2502,7 @@
       },
       {
         badge: "URGENT HIRING · P13",
-        title: "P13 — 계약직 급구!! (당신의 자리)",
+        title: 'P13 — 계약직 급구!! <span style="font-size:0.72em; font-weight:700; opacity:0.85; white-space:nowrap;">(당신의 자리)</span>',
         desc: "지원 인력은 컴퍼니에 꼭 필요한 존재죠. 성공의 기회를 놓치지 마세요! (지금 바로 투입 가능합니다.)",
         perks: [
           "• 포괄임금제 100% 적용 (야근·특근·성간 이동 시간 포함)",
@@ -2349,7 +2555,7 @@
       document.getElementById("mainChannelBadge").textContent = d.badge;
       document.getElementById("mainScreenEn").textContent = d.en.toUpperCase();
       document.getElementById("mainScreenTitle").textContent = d.name;
-      document.getElementById("mainScreenDesc").textContent = d.detail;
+      document.getElementById("mainScreenDesc").innerHTML = d.detail;
       document.getElementById("mainScreenPerk").textContent = `📌 처우: ${d.perk}`;
       document.getElementById("mainScreenBtn").onclick = () => {
         document.getElementById("applicantDept").value = d.name;
@@ -2700,6 +2906,22 @@
         `;
       } else {
         document.getElementById("corpLockErr").style.display = "block";
+      }
+    }
+
+    function sharePortal(btn) {
+      const shareUrl = "https://temp00t.github.io/ipc-recruitment/";
+      if (navigator.share) {
+        navigator.share({
+          title: "스타피스 컴퍼니(IPC) 2026년 12월 공식 채용 포털",
+          text: "가족 같은 분위기 · 포괄임금제 · 열정 환영! 지금 바로 지원하세요.",
+          url: shareUrl
+        }).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          btn.textContent = "✓ 포털 링크 복사 완료! (친구에게 붙여넣기)";
+          setTimeout(() => { btn.textContent = "📤 이 채용 공고 친구에게 공유하기"; }, 2400);
+        });
       }
     }
   </script>
