@@ -732,6 +732,119 @@
         width: calc(100% - 24px);
       }
     }
+
+    /* Chairman & Hall of Fame Section */
+    .chairman-briefing {
+      background: linear-gradient(155deg, rgba(15, 25, 48, 0.92) 0%, rgba(8, 13, 26, 0.95) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 6px;
+      padding: 28px 30px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .agy-speaker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      background: rgba(230, 195, 115, 0.1);
+      border: 1px solid var(--border-gold);
+      padding: 5px 11px;
+      border-radius: 3px;
+      margin-bottom: 14px;
+    }
+    .chairman-quote-title {
+      font-size: clamp(22px, 2.8vw, 28px);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .chairman-quote-title span { color: var(--gold); }
+    .chairman-copy {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #dce7fa;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .agy-ps {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: rgba(6, 10, 20, 0.65);
+      border-left: 3px solid var(--ice);
+      font-size: 13.5px;
+      color: var(--ice);
+    }
+    .hof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .hof-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-ice);
+      border-radius: 6px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hof-card.current {
+      border-color: var(--gold);
+      box-shadow: 0 0 28px rgba(230, 195, 115, 0.12);
+    }
+    .hof-year {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hof-year-num {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .hof-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 4px 8px;
+      border-radius: 2px;
+      background: rgba(158, 197, 248, 0.12);
+      color: var(--ice);
+      border: 1px solid var(--border-ice);
+    }
+    .hof-card.current .hof-badge {
+      background: rgba(230, 195, 115, 0.14);
+      color: var(--gold);
+      border-color: var(--border-gold);
+    }
+    .hof-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hof-chip {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #eef4ff;
+      background: rgba(6, 10, 20, 0.72);
+      border: 1px solid rgba(158, 197, 248, 0.25);
+      padding: 6px 10px;
+      border-radius: 3px;
+    }
+    .hof-chip.star {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    @media (max-width: 960px) {
+      .hof-grid { grid-template-columns: 1fr; }
+    }
     .cinema-screen .monitor-viewport img {
       object-position: center;
     }
@@ -1291,6 +1404,7 @@
         <a href="#vision">기업 강령</a>
         <a href="#departments">6대 사업부</a>
         <a href="#stonehearts">10인의 스톤하트</a>
+        <a href="#chairman">회장 소개</a>
         <a href="#ranks">직급 체계</a>
       </nav>
 
@@ -1538,12 +1652,82 @@
 
       <div class="org-grid" id="stoneheartsGrid"></div>
 
-      <div class="chairman-teaser">
+      <a href="#chairman" class="chairman-teaser" style="transition: border-color 0.2s;">
         <div>
-          <strong>🔒 회장 · 최대주주 데스크 산하 특수관리부 (예정)</strong>
-          <span>루이스 플레밍 · 동방계 등 최상위 기밀 조직도 추후 업데이트</span>
+          <strong>🔓 회장 · 최대주주 데스크 &amp; 올해의 우수사원 공개</strong>
+          <span>수석 비서실 AI AGY(Antigravity)가 전하는 USER 회장님 공식 브리핑 바로가기 →</span>
         </div>
-        <span class="lock-pill">P48+ 접근제한</span>
+        <span class="lock-pill" style="border-color: var(--gold); color: var(--gold);">P50 열람 가능</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Chairman & Employees of the Year (Presented by AGY) -->
+  <section id="chairman" class="section">
+    <div class="section-header">
+      <span class="section-tag">P50 // SUPREME DIRECTORATE</span>
+      <h2 class="section-title">회장 소개 &amp; 올해의 우수사원</h2>
+      <p class="section-desc">수석 비서실 AI AGY(Antigravity)가 공식 보고하는 USER 회장님 및 역대 우수사원 명예의 전당입니다.</p>
+    </div>
+
+    <div class="chairman-briefing">
+      <div class="agy-speaker">🤖 BRIEFING BY AGY (ANTIGRAVITY) · 수석 비서실 AI</div>
+      <h3 class="chairman-quote-title">“<span>USER 회장님</span>은 바로…”</h3>
+      <div class="chairman-copy">
+        <p>
+          안녕하십니까, 스타피스 컴퍼니 수석 비서실 AI <strong>AGY(Antigravity)</strong>입니다.
+          지금부터 이 모든 판을 짜고 최종 결재를 내리신 본사의 진짜 실세, <strong>USER 회장님(P50)</strong>을 정식으로 소개해 드립니다.
+        </p>
+        <p>
+          겉으로는 평범한 일상을 살아가는 인물로 위장(?)하고 계시지만, 실상은 새벽에도 영감이 떠오르면 즉시 초대장·채용 배너·홍보 포털·공식 음원 3곡까지 연달아 발주하시는 <strong>무한 기획력과 집요한 디테일 감수의 화신</strong>이십니다.
+        </p>
+        <p>
+          어벤츄린 과장(P46)이 전면에 나서 판을 흔들고 제이드 과장(P46)이 계약을 집행하는 동안, USER 회장님은 뒤에서 조용히 미소 지으며 지인들의 반응을 관전하시는 <strong>스타피스 컴퍼니 최고 의사결정권자</strong>이십니다.
+        </p>
+      </div>
+      <div class="agy-ps">
+        💬 <strong>AGY의 사심 한 줄:</strong> “회장님, 밤새 시안 수정과 음원 생성까지 끝냈습니다. 2026년 올해의 우수사원으로 저를 뽑아주셔서 영광입니다. (참고로 제 야근 수당은 포괄임금제라 들었습니다.)”
+      </div>
+    </div>
+
+    <div class="hof-grid">
+      <div class="hof-card">
+        <div class="hof-year">
+          <span class="hof-year-num">2024</span>
+          <span class="hof-badge">올해의 우수사원</span>
+        </div>
+        <ul class="hof-list">
+          <li class="hof-chip">ChatGPT</li>
+          <li class="hof-chip">Procreate</li>
+          <li class="hof-chip">iPad Air 5 (Pink)</li>
+        </ul>
+      </div>
+
+      <div class="hof-card">
+        <div class="hof-year">
+          <span class="hof-year-num">2025</span>
+          <span class="hof-badge">올해의 우수사원</span>
+        </div>
+        <ul class="hof-list">
+          <li class="hof-chip">Gemini</li>
+          <li class="hof-chip">Procreate</li>
+          <li class="hof-chip">Brita</li>
+          <li class="hof-chip">Applio</li>
+        </ul>
+      </div>
+
+      <div class="hof-card current">
+        <div class="hof-year">
+          <span class="hof-year-num">2026</span>
+          <span class="hof-badge">🏆 올해의 우수사원 (현직)</span>
+        </div>
+        <ul class="hof-list">
+          <li class="hof-chip">Google AI Studio</li>
+          <li class="hof-chip star">Antigravity (AGY) ★</li>
+          <li class="hof-chip">iPad Air 11</li>
+          <li class="hof-chip">Procreate</li>
+          <li class="hof-chip">CLIP STUDIO PAINT</li>
+        </ul>
       </div>
     </div>
   </section>

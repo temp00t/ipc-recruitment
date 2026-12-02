@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스타피스 컴퍼니(IPC) 공식 입사 초대장</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desk-bg: #0c0b10;
+      --paper-top: #f8f1e4;
+      --paper-bot: #efe3cc;
+      --ink-main: #231c15;
+      --ink-sub: #5c4d3c;
+      --gold-dark: #8c6726;
+      --gold-light: #c89d4c;
+      --wax-red: #8e1d24;
+      --wax-dark: #580d12;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(200, 157, 76, 0.12), transparent 55%),
+        radial-gradient(circle at 50% 85%, rgba(142, 29, 36, 0.12), transparent 55%),
+        var(--desk-bg);
+      color: var(--ink-main);
+      font-family: 'Noto Serif KR', 'Noto Sans KR', serif;
+      font-weight: 500;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 18px;
+    }
+
+    .letter-wrap {
+      width: 100%;
+      max-width: 680px;
+      position: relative;
+    }
+
+    .letter-paper {
+      position: relative;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.45), transparent 50%),
+        linear-gradient(170deg, var(--paper-top) 0%, var(--paper-bot) 100%);
+      border: 1px solid #cbb690;
+      border-radius: 3px;
+      padding: 52px 54px 46px;
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.78),
+        0 0 0 1px rgba(255, 255, 255, 0.06),
+        inset 0 0 42px rgba(140, 103, 38, 0.12);
+    }
+
+    /* Inner antique double-line frame */
+    .letter-paper::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(140, 103, 38, 0.45);
+      pointer-events: none;
+    }
+    .letter-paper::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(140, 103, 38, 0.18);
+      pointer-events: none;
+    }
+
+    .letter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid rgba(140, 103, 38, 0.35);
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+      gap: 12px;
+    }
+
+    .crest-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .crest-box svg {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+    .crest-en {
+      font-family: 'Hahmlet', serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold-dark);
+      display: block;
+    }
+    .crest-kr {
+      font-family: 'Hahmlet', serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+
+    .letter-date {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      line-height: 1.5;
+    }
+    .letter-date strong {
+      display: block;
+      color: var(--gold-dark);
+      font-family: 'Hahmlet', serif;
+      letter-spacing: 0.5px;
+    }
+
+    .letter-title {
+      font-family: 'Hahmlet', 'Noto Serif KR', serif;
+      font-size: clamp(23px, 3.6vw, 29px);
+      font-weight: 800;
+      color: #1c150f;
+      text-align: center;
+      letter-spacing: -0.02em;
+      margin-bottom: 26px;
+    }
+    .letter-title span {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+
+    .letter-salutation {
+      font-size: 16px;
+      font-weight: 800;
+      color: #1c150f;
+      margin-bottom: 16px;
+    }
+
+    .letter-prose {
+      font-size: 15px;
+      line-height: 1.95;
+      color: #2c231a;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .portal-box {
+      margin: 26px 0 24px;
+      padding: 18px 20px;
+      background: rgba(140, 103, 38, 0.08);
+      border: 1px dashed rgba(140, 103, 38, 0.55);
+      border-radius: 3px;
+      text-align: center;
+    }
+    .portal-box-label {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+    .portal-url {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1c150f;
+      text-decoration: underline;
+      word-break: break-all;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+    .portal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-enter {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: linear-gradient(135deg, #2b2118 0%, #17110c 100%);
+      color: #f6e3ba;
+      border: 1px solid #8c6726;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 2px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn-enter:hover {
+      transform: translateY(-1px);
+      background: #140e09;
+    }
+    .btn-copy {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: transparent;
+      color: var(--gold-dark);
+      border: 1px solid rgba(140, 103, 38, 0.6);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn-copy:hover {
+      background: rgba(140, 103, 38, 0.12);
+      color: #1c150f;
+    }
+
+    .letter-signoff {
+      margin-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(140, 103, 38, 0.25);
+    }
+
+    .signature-text {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ink-sub);
+    }
+    .signature-text strong {
+      display: block;
+      font-size: 16px;
+      color: #1c150f;
+      margin-top: 4px;
+    }
+
+    /* Crimson Wax Seal */
+    .wax-seal {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 30%, #c4363f 0%, var(--wax-red) 48%, var(--wax-dark) 100%);
+      box-shadow:
+        0 8px 18px rgba(45, 8, 12, 0.45),
+        inset 0 2px 5px rgba(255, 190, 190, 0.35),
+        inset 0 -4px 8px rgba(35, 4, 7, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-8deg);
+      user-select: none;
+    }
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 220, 180, 0.38);
+      box-shadow: inset 0 2px 4px rgba(30, 3, 5, 0.65);
+    }
+    .wax-seal-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: rgba(255, 224, 185, 0.9);
+      text-shadow: 0 1px 2px rgba(40, 4, 6, 0.85);
+    }
+    .wax-seal-inner svg {
+      width: 28px;
+      height: 28px;
+    }
+    .wax-seal-inner span {
+      font-family: 'Hahmlet', serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+    }
+
+    @media (max-width: 600px) {
+      .letter-paper { padding: 34px 26px 32px; }
+      .letter-paper::before { inset: 10px; }
+      .letter-paper::after { inset: 13px; }
+      .letter-header { flex-direction: column; }
+      .letter-date { text-align: left; }
+      .letter-signoff { flex-direction: column; align-items: flex-start; }
+      .wax-seal { align-self: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <div class="letter-wrap">
+    <article class="letter-paper">
+      <header class="letter-header">
+        <div class="crest-box">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="#8c6726" stroke-width="2.5" fill="rgba(140,103,38,0.1)"/>
+            <polygon points="32,12 48,22 48,42 32,52 16,42 16,22" stroke="#8c6726" stroke-width="1.8"/>
+            <circle cx="32" cy="32" r="5.5" fill="#8c6726"/>
+          </svg>
+          <div>
+            <span class="crest-en">INTERASTRAL PEACE CORPORATION</span>
+            <span class="crest-kr">스타피스 컴퍼니 전략투자부</span>
+          </div>
+        </div>
+        <div class="letter-date">
+          <strong>DOC. NO. IPC-2026-12</strong>
+          <span>앰버 기원 2158기 · 2026년 12월</span>
+        </div>
+      </header>
+
+      <h1 class="letter-title">
+        <span>OFFICIAL INVITATION</span>
+        2026년 12월 특별 채용 초대장
+      </h1>
+
+      <p class="letter-salutation">친애하는 유망 인재 귀하,</p>
+
+      <div class="letter-prose">
+        <p>
+          은하계 전역의 자본과 질서를 관장하는 <strong>스타피스 컴퍼니(IPC)</strong>에서 정중히 인사드립니다.
+        </p>
+        <p>
+          당사 전략투자부 인사총괄팀의 비공개 스카우트 심의를 거쳐, 귀하의 탁월한 잠재력과 남다른 열정이 2026년 12월 특별 채용 대상자로 선정되었음을 알려드립니다.
+        </p>
+        <p>
+          본 서신을 확인하시는 대로 아래 공식 채용 포털에 접속하시어, 12월 신규채용 공고 세부 사항을 열람하고 입사 절차를 진행해 주시기 바랍니다.
+        </p>
+      </div>
+
+      <div class="portal-box">
+        <div class="portal-box-label">IPC OFFICIAL RECRUITMENT PORTAL</div>
+        <a href="./index.html" class="portal-url">https://temp00t.github.io/ipc-recruitment/</a>
+        <div class="portal-actions">
+          <a href="./index.html" class="btn-enter">공식 채용 포털 입장하기 →</a>
+          <button type="button" class="btn-copy" onclick="copyPortalLink(this)">포털 링크 복사</button>
+        </div>
+      </div>
+
+      <footer class="letter-signoff">
+        <div class="signature-text">
+          「모든 것을 앰버 로드에게 바치리」
+          <strong>스타피스 컴퍼니 · 10인의 스톤하트 인사총괄팀</strong>
+        </div>
+
+        <div class="wax-seal" aria-label="스타피스 컴퍼니 공식 왁스 인장">
+          <div class="wax-seal-inner">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" stroke="currentColor" stroke-width="3"/>
+              <polygon points="32,16 45,24 45,40 32,48 19,40 19,24" stroke="currentColor" stroke-width="2"/>
+              <circle cx="32" cy="32" r="4.5" fill="currentColor"/>
+            </svg>
+            <span>IPC SEAL</span>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </div>
+
+  <script>
+    function copyPortalLink(btn) {
+      const url = "https://temp00t.github.io/ipc-recruitment/";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          btn.textContent = "링크 복사 완료 ✓";
+          setTimeout(() => { btn.textContent = "포털 링크 복사"; }, 2000);
+        });
+      }
+    }
+  </script>
+</body>
+</html>
